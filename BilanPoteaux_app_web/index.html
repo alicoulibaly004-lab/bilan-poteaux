@@ -454,6 +454,91 @@ button, .crow, .lrow, .qa { touch-action: manipulation; -webkit-user-select: non
 .sheet { padding-bottom: 0; }
 .sheet .city-nav { position: sticky; bottom: 0; left: auto; right: auto; margin-top: 8px; z-index: 2; }
 
+/* =====================================================================
+   VERSION ORDINATEUR (écran ≥ 1024 px) : menu latéral, tableau, panneaux
+   ===================================================================== */
+.bn-brand, .bn-help, .fab-label, .desk-only { display: none; }
+.viewtoggle { display: none; margin-left: auto; gap: 4px; background: rgba(255,255,255,.5); border-radius: 30px; padding: 3px; flex: none; }
+.viewtoggle button { background: transparent; color: var(--navy); padding: 6px 12px; font-size: 14px; border-radius: 30px; font-weight: 600; }
+.viewtoggle button.on { background: var(--navy); color: #fff; }
+.tblbox { overflow: auto; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.85); box-shadow: var(--shadow); margin-top: 10px; max-height: calc(100vh - 230px); }
+.etbl { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14.5px; }
+.etbl thead th { position: sticky; top: 0; z-index: 2; background: var(--navy); color: #fff; font-weight: 600; padding: 9px 6px; text-align: center; font-size: 13px; white-space: nowrap; }
+.etbl thead th:first-child { text-align: left; padding-left: 12px; }
+.etbl td { padding: 4px 4px; border-bottom: 1px solid #e6ecf6; text-align: center; vertical-align: middle; }
+.etbl tbody tr:nth-child(even) td { background: rgba(237, 243, 252, .7); }
+.etbl tbody tr:hover td { background: rgba(217, 232, 251, .8); }
+.etbl tbody tr.ano td:first-child { box-shadow: inset 4px 0 0 var(--orange); }
+.etbl input, .etbl select { font-size: 15px; padding: 6px 6px; border-radius: 8px; background: rgba(255,255,255,.9); }
+.etbl input[type=number] { width: 62px; text-align: center; font-weight: 700; padding: 6px 2px; }
+.etbl td.tname input { width: 150px; font-weight: 800; text-transform: uppercase; }
+.rmkwrap { display: flex; align-items: center; gap: 6px; justify-content: flex-start; }
+.etbl .rmk { display: flex; gap: 4px; } .etbl .rmk select { width: 92px; } .etbl .rmk input { width: 118px; }
+.etbl thead th { white-space: normal; line-height: 1.15; }
+.etbl td.calc { font-weight: 700; white-space: nowrap; }
+.etbl tfoot td { position: sticky; bottom: 0; background: var(--navy); color: #fff; font-weight: 800; padding: 9px 6px; }
+.etbl tfoot td:first-child { text-align: left; padding-left: 12px; }
+.tbtn { background: #eaf0fb; color: var(--navy); padding: 5px 10px; border-radius: 8px; }
+.muted { color: var(--muted); }
+
+@media (min-width: 1024px) {
+  :root { --side: 236px; }
+  body { padding-left: var(--side); }
+  /* menu latéral */
+  .bnav { top: 0; bottom: 0; left: 0; right: auto; width: var(--side); max-width: none; margin: 0; flex-direction: column; align-items: stretch;
+    justify-content: flex-start; gap: 4px; padding: 18px 12px; border-radius: 0; box-shadow: 4px 0 20px rgba(19,40,95,.10); }
+  body.theme-glass .bnav { border-top: 0; border-right: 1px solid rgba(255,255,255,.8); }
+  .bn-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 18px; margin-bottom: 8px; border-bottom: 1px solid rgba(19,40,95,.08); order: 0; }
+  .bn-brand img { width: 46px; height: 46px; object-fit: contain; background: #fff; border-radius: 12px; padding: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .bn-brand b { display: block; font-size: 17px; color: var(--navy-d); font-weight: 900; }
+  .bn-brand small { display: block; font-size: 12px; color: var(--muted); }
+  .bnav button { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 11px 14px; font-size: 15.5px; border-radius: 12px; order: 1; }
+  .bnav button i { font-size: 20px; }
+  .bnav button.on { background: rgba(23,54,138,.10); }
+  .bnav button:not(.fab):hover { background: rgba(23,54,138,.06); }
+  .bnav .fab { order: 2; width: auto; height: auto; margin: auto 0 0; border-radius: 14px; border: 0; padding: 14px; justify-content: center; color: #fff; font-size: 16px; }
+  .fab-label { display: inline; font-weight: 800; }
+  .bn-help { display: block; order: 3; font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.4; }
+  /* contenu */
+  .screen { padding-bottom: 40px; }
+  .pad { max-width: 1240px; padding: 18px 26px; }
+  .appbar { padding: 18px 26px; }
+  .hero { border-radius: 0 0 28px 28px; padding: 24px 26px 28px; }
+  .hero-top, .hero-ring { max-width: 1240px; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); }
+  .kgrid, .qgrid { grid-template-columns: repeat(4, 1fr); }
+  #homeWatch { display: grid; grid-template-columns: 1fr 1fr; }
+  #homeWatch .lrow { border-right: 1px solid #eef2f9; }
+  .desk-only, .viewtoggle.desk-only { display: inline-flex; }
+  .filters { align-items: center; }
+  #scrEntry .pad > .card:first-child .grid3 { grid-template-columns: 220px 220px 160px; }
+  #cityList:not(:has(.tblbox)) { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .addrow { max-width: 620px; }
+  /* statistiques et réglages sur deux colonnes */
+  .sgrid { grid-template-columns: repeat(4, 1fr); }
+  #statsBody { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+  #statsBody > .periodbtn, #statsBody > .sgrid, #statsBody > .hint, #statsBody > .card:last-child { grid-column: 1 / -1; }
+  #statsBody > .periodbtn { max-width: 460px; }
+  #scrSettings .pad { columns: 2; column-gap: 16px; }
+  #scrSettings .pad > * { break-inside: avoid; }
+  #histList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 14px; }
+  /* aperçu : image plus large, barre d'actions à côté du menu */
+  .pv-actions { left: var(--side); justify-content: center; }
+  .pv-actions button { flex: 0 1 260px; }
+  #scrPreview .pad { max-width: 1500px; }
+  /* fiches en panneau latéral, fenêtres centrées */
+  .sheet { left: auto; width: 600px; box-shadow: -12px 0 40px rgba(19,40,95,.25); border-left: 1px solid rgba(255,255,255,.8); }
+  #scrImport { width: 860px; }
+  .modal { align-items: center; }
+  .modal-box { border-radius: 20px; max-width: 560px; animation: fadeIn .2s; }
+  .toast { bottom: 30px; }
+  .tip { bottom: 30px; left: calc(50% + var(--side) / 2); }
+  body.big-text #app { zoom: 1.1; }
+}
+@media (min-width: 1400px) { .tblbox { max-height: calc(100vh - 210px); } }
+
+@media (min-width: 1024px) { body.hide-nav .bnav { display: flex; } }
+
 </style>
 </head>
 <body class="theme-glass">
@@ -537,6 +622,7 @@ button, .crow, .lrow, .qa { touch-action: manipulation; -webkit-user-select: non
         <button class="chipbtn" data-f="urg" type="button">Urgences</button>
         <button class="chipbtn" data-f="wait" type="button">Clients en attente</button>
         <button class="chipbtn" data-f="ano" type="button">À vérifier</button>
+        <span class="viewtoggle desk-only" id="viewToggle"><button type="button" data-view="table">▦ Tableau</button><button type="button" data-view="cards">☰ Cartes</button></span>
       </div>
       <div id="cityList"></div>
       <div class="addrow">
@@ -648,7 +734,7 @@ button, .crow, .lrow, .qa { touch-action: manipulation; -webkit-user-select: non
           <button data-act="reset" type="button" class="danger"><i>🧹</i><span>Réinitialiser<small>Revenir aux données d'exemple</small></span></button>
         </div>
       </div>
-      <p class="version">Bilan Poteaux · version 5.2.1</p>
+      <p class="version">Bilan Poteaux · version 5.3</p>
     </div>
   </section>
 
@@ -693,9 +779,11 @@ button, .crow, .lrow, .qa { touch-action: manipulation; -webkit-user-select: non
 
   <!-- ============ NAVIGATION ============ -->
   <nav class="bnav" id="bnav">
+    <div class="bn-brand"><img id="navLogo" alt=""><div><b>Bilan Poteaux</b><small id="navZone"></small></div></div>
     <button data-go="home" class="on" type="button"><i>🏠</i><span>Accueil</span></button>
     <button data-go="entry" type="button"><i>✏️</i><span>Saisie</span></button>
-    <button class="fab" data-act="generate" type="button" aria-label="Générer l'image"><i>🖼️</i></button>
+    <button class="fab" data-act="generate" type="button" aria-label="Générer l'image" title="Générer l'image (Ctrl + Entrée)"><i>🖼️</i><span class="fab-label">Générer l'image</span></button>
+    <div class="bn-help">Raccourcis : <b>Ctrl + Entrée</b> générer · <b>Échap</b> retour</div>
     <button data-go="track" type="button"><i>📈</i><span>Suivi</span></button>
     <button data-go="settings" type="button"><i>⚙️</i><span>Réglages</span></button>
   </nav>
@@ -2300,7 +2388,7 @@ ${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.open
   const logoSrc = () => state.logo || window.DEFAULT_LOGO || '';
   function loadLogo() {
     const src = logoSrc();
-    ['splashLogo', 'homeLogo', 'setLogo'].forEach((id) => { const el = $(id); if (el && src) el.src = src; });
+    ['splashLogo', 'homeLogo', 'setLogo', 'navLogo'].forEach((id) => { const el = $(id); if (el && src) el.src = src; });
     logoImg = null;
     if (!src) return Promise.resolve();
     return new Promise((res) => {
@@ -2447,6 +2535,9 @@ ${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.open
       if (filter === 'ano') return r.anomalies.length > 0;
       return true;
     });
+    $('navZone').textContent = `${String(state.zone || '').toUpperCase()} · ${R.dateText || ''}`;
+    $$('#viewToggle [data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === (useTable() ? 'table' : 'cards')));
+    if (useTable()) { $('cityList').innerHTML = tableHtml(items, R); return finishEntry(R); }
     $('cityList').innerHTML = items.length ? items.map(({ r, i, c }) => {
       const active = r.aPrendre || r.besoin || r.pris || r.implantes;
       const urg = r.remark && r.remark.type === 'urgence';
@@ -2461,11 +2552,84 @@ ${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.open
         <div class="right"><span class="badge b-${effCls(r.eff)}">${pct(r.eff)}</span>${badge}</div>
         <div class="chev">›</div></div>`;
     }).join('') : '<div class="empty">Aucune ville ne correspond.</div>';
-
+    finishEntry(R);
+  }
+  function finishEntry(R) {
     const ab = $('anoBanner');
     ab.classList.toggle('hidden', !R.anomalies);
     ab.innerHTML = R.anomalies ? `⚠️ <b>${plural(R.anomalies, 'incohérence')} à vérifier</b> — touchez pour les afficher` : '';
     $('autoAttention').textContent = Calc.compute({ ...state, attentionOverride: '' }).attention;
+  }
+
+  /* ---------- Saisie en tableau (ordinateur) ---------- */
+  const desktopMQ = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
+  const useTable = () => desktopMQ.matches && state.entryView !== 'cards';
+  const TCOLS = [['stock', 'Stock'], ['aPrendre', 'Clients à prendre'], ['besoin', 'Besoin poteaux'], ['pris', 'Clients pris'],
+    ['implantes', 'Poteaux implantés'], ['ravit', 'Ravit.']];
+  function remarkCell(c, i) {
+    const m = c.remarkMode || 'auto';
+    return `<div class="rmk"><select data-ci="${i}" data-k="remarkMode">${[['auto', 'Auto'], ['none', 'Aucune'], ['urgence', 'URGENCE'], ['custom', 'Texte…']]
+      .map(([v, l]) => `<option value="${v}" ${m === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <input type="text" class="${m === 'custom' ? '' : 'hidden'}" data-ci="${i}" data-k="remarkText" value="${esc(c.remarkText)}" placeholder="texte"></div>`;
+  }
+  function calcCells(r) {
+    const badge = r.remark ? `<span class="badge ${r.remark.type === 'urgence' ? 'b-urg' : r.remark.type === 'alerte' ? 'b-alerte' : 'b-info'}">${esc(r.remark.text)}</span>` : '<span class="muted">-</span>';
+    return { nonPris: String(r.nonPris), eff: `<span class="badge b-${effCls(r.eff)}">${pct(r.eff)}</span>`, prod: pct(r.prod), badge };
+  }
+  function tableHtml(items, R) {
+    if (!items.length) return '<div class="empty">Aucune ville ne correspond.</div>';
+    const rows = items.map(({ r, i, c }) => {
+      const k = calcCells(r);
+      return `<tr data-row="${i}" class="${r.anomalies.length ? 'ano' : ''}" title="${esc(r.anomalies.join(' • '))}">
+        <td class="tname"><input type="text" data-ci="${i}" data-k="name" value="${esc(c.name)}"></td>
+        ${TCOLS.map(([key]) => `<td><input type="number" inputmode="numeric" min="0" data-ci="${i}" data-k="${key}" value="${esc(c[key])}"></td>`).join('')}
+        <td><div class="rmkwrap">${remarkCell(c, i)}<span class="calc" data-c="badge">${k.badge}</span></div></td>
+        <td class="calc" data-c="nonPris">${k.nonPris}</td>
+        <td class="calc" data-c="eff">${k.eff}</td><td class="calc" data-c="prod">${k.prod}</td>
+        <td><button type="button" class="tbtn" data-open="${i}" title="Ouvrir la fiche">✎</button></td></tr>`;
+    }).join('');
+    return `<div class="tblbox"><table class="etbl"><thead><tr><th>Ville</th>${TCOLS.map(([, l]) => `<th>${l}</th>`).join('')}
+      <th>Remarque</th><th>Non pris</th><th>Efficacité</th><th>Productivité</th><th></th></tr></thead>
+      <tbody>${rows}</tbody><tfoot>${totalsRow(R)}</tfoot></table></div>
+      <p class="hint">Astuce : <b>Tab</b> = case suivante, <b>Entrée</b> = ville suivante (même colonne). Les calculs se mettent à jour pendant la frappe.</p>`;
+  }
+  function totalsRow(R) {
+    const t = R.totals;
+    return `<tr><td>TOTAL (${R.nbVilles})</td><td>${t.stock}</td><td>${t.aPrendre}</td><td>${t.besoin}</td><td>${t.pris}</td><td>${t.implantes}</td><td>${t.ravit}</td>
+      <td>${R.urgences.length ? plural(R.urgences.length, 'urgence') : ''}</td><td>${t.nonPris}</td><td>${pct(R.effGlobal)}</td><td>${pct(R.prodGlobal)}</td><td></td></tr>`;
+  }
+  function bindTable() {
+    const box = $('cityList');
+    const update = (el) => {
+      const i = Number(el.dataset.ci), k = el.dataset.k, c = state.cities[i]; if (!c) return;
+      let v = el.value;
+      if (el.type === 'number' && /^-/.test(v)) { v = v.replace(/^-+/, ''); el.value = v; }
+      c[k] = v; c.seen = state.date;
+      const R = Calc.compute(state), r = R.rows[i], cc = calcCells(r), tr = el.closest('tr');
+      Object.entries(cc).forEach(([key, html]) => { const td = tr.querySelector(`[data-c="${key}"]`); if (td) td.innerHTML = html; });
+      tr.classList.toggle('ano', r.anomalies.length > 0); tr.title = r.anomalies.join(' • ');
+      if (k === 'remarkMode') tr.querySelector('input[data-k="remarkText"]').classList.toggle('hidden', v !== 'custom');
+      const tf = box.querySelector('tfoot'); if (tf) tf.innerHTML = totalsRow(R);
+      $('fillCount').textContent = `${state.cities.filter((x) => x.seen === state.date).length}/${state.cities.length}`;
+      finishEntry(R);
+      save();
+    };
+    box.addEventListener('input', (e) => { if (e.target.dataset.ci !== undefined) update(e.target); });
+    box.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT' && e.target.dataset.ci !== undefined) update(e.target); });
+    box.addEventListener('focusin', (e) => { if (e.target.type === 'number' && e.target.value === '0') e.target.select(); });
+    box.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.target.dataset.ci === undefined || e.ctrlKey) return;
+      e.preventDefault();
+      const tr = e.target.closest('tr'), k = e.target.dataset.k;
+      const next = (e.shiftKey ? tr.previousElementSibling : tr.nextElementSibling);
+      const inp = next && next.querySelector(`[data-k="${k}"]`);
+      if (inp) { inp.focus(); if (inp.select) inp.select(); }
+    });
+    $('viewToggle').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-view]'); if (!b) return;
+      state.entryView = b.dataset.view; save(); refresh();
+    });
+    if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', () => refresh());
   }
 
   /* ---------- Fiche ville ---------- */
@@ -3190,7 +3354,7 @@ ${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.open
       { label: 'Annuler', cls: 'ghost' },
       { label: 'Réinitialiser', cls: 'red', fn: () => {
         const keep = { history: state.history, logo: state.logo, company: state.company, showCompany: state.showCompany,
-          seuilStock: state.seuilStock, effMode: state.effMode, theme: state.theme, textSize: state.textSize, haptics: state.haptics };
+          seuilStock: state.seuilStock, effMode: state.effMode, theme: state.theme, textSize: state.textSize, haptics: state.haptics, entryView: state.entryView };
         state = Object.assign(sampleState(), keep); save(); syncFields(); go('home');
       } },
     ]);
@@ -3363,6 +3527,19 @@ ${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.open
   bindHistory();
   bindTrack();
   bindImport();
+  bindTable();
+  // Clavier (ordinateur) : Échap = retour, Ctrl + Entrée = générer l'image
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const busy = !$('modal').classList.contains('hidden') || $('scrCity').classList.contains('open') || $('scrImport').classList.contains('open')
+        || !$('tip').classList.contains('hidden') || current !== 'home';
+      if (busy) { e.preventDefault(); window.handleBack(); }
+    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      generateChecked();
+    }
+  });
   syncFields();
   loadLogo();
   if (!storageOk()) {
