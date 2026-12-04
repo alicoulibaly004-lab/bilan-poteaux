@@ -1,0 +1,9 @@
+BILAN POTEAUX — version application web installable
+
+Mettez TOUT le contenu de ce dossier en ligne sur un hébergement en https
+(GitHub Pages, Netlify, l'hébergement de votre entreprise…).
+Ouvrez ensuite l'adresse sur le téléphone :
+ - Android (Chrome) : menu ⋮ > « Installer l'application »
+ - iPhone (Safari)  : Partager > « Sur l'écran d'accueil »
+ - PC (Chrome/Edge) : icône « Installer » dans la barre d'adresse
+Les données restent enregistrées sur chaque appareil (rien n'est envoyé en ligne).
