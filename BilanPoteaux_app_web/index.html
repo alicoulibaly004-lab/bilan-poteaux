@@ -598,6 +598,87 @@ body:not(.role-admin) #teamTabs [data-tt="comptes"] { display: block; }
 .counters .kpi span { display: block; font-size: 12.5px; color: var(--muted); }
 #syncBadge { font-size: 11.5px; padding: 3px 9px; opacity: .92; }
 
+/* ---------- Accueil : vue générale des villes ---------- */
+.ov-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.ov-head h3.sec { margin-bottom: 4px; }
+.ov-sort { padding: 0; }
+.ov-sort .chipbtn { padding: 5px 11px; font-size: 13px; }
+.ov-total { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; }
+.ovt { text-align: center; }
+.ovt b { display: block; font-size: 24px; font-weight: 900; color: var(--navy-d); line-height: 1.05; }
+.ovt span { font-size: 12px; color: var(--muted); line-height: 1.15; display: block; }
+.ovgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.ovcard { background: #fff; border-radius: 14px; padding: 11px 12px; border: 1px solid var(--border); box-shadow: var(--shadow);
+  border-left: 5px solid var(--green); cursor: pointer; min-width: 0; }
+.ovcard:active { transform: scale(.98); }
+.ovcard.low { border-left-color: var(--orange); } .ovcard.zero { border-left-color: var(--red); }
+.ovtop { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.ovtop b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ovst { font-size: 13px; }
+.ovstock { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+.ovstock b { font-size: 30px; font-weight: 900; color: var(--navy-d); line-height: 1; }
+.ovcard.low .ovstock b { color: #c76f00; } .ovcard.zero .ovstock b { color: var(--red); }
+.ovstock span { font-size: 12.5px; color: var(--muted); }
+.ovbar { height: 6px; background: #e7edf8; border-radius: 6px; overflow: hidden; margin: 7px 0 6px; }
+.ovbar span { display: block; height: 100%; background: var(--navy); border-radius: 6px; }
+.ovcard.low .ovbar span { background: var(--orange); } .ovcard.zero .ovbar span { background: var(--red); }
+.ovinfo { font-size: 12.5px; color: var(--muted); }
+.ovinfo b { color: var(--ink); }
+.ovfoot { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+body.theme-glass .ovcard { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-top-color: var(--glass-border);
+  border-right-color: var(--glass-border); border-bottom-color: var(--glass-border); box-shadow: var(--glass-shadow); }
+body.theme-glass .ov-total { background: var(--glass); }
+@media (min-width: 700px) { .ovgrid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .ovgrid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- Accueil : styles d'affichage (tuiles / cartes / liste) ---------- */
+.ov-tools { display: flex; align-items: center; gap: 6px; }
+.seg.ov-view { grid-template-columns: repeat(3, 38px); margin: 0; padding: 3px; }
+.seg.ov-view button { padding: 5px 0; font-size: 16px; }
+.mh { margin: 14px 0 6px; font-size: 15px; color: var(--navy-d); }
+#modalBody .check { margin: 4px 0; }
+/* petites tuiles */
+.ovgrid.view-tiles { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.ovtile { position: relative; background: #fff; border-radius: 12px; padding: 8px 7px 7px; border: 1px solid var(--border); box-shadow: var(--shadow);
+  border-top: 4px solid var(--green); text-align: center; cursor: pointer; min-width: 0; }
+.ovtile:active { transform: scale(.97); }
+.ovtile.low { border-top-color: var(--orange); background: #fff8ec; } .ovtile.zero { border-top-color: var(--red); background: #fff1f1; }
+.ovtile .tn { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px; }
+.ovtile .ovst { position: absolute; top: 4px; right: 4px; font-size: 10px; }
+.ovtile .ts { font-size: 24px; font-weight: 900; color: var(--navy-d); line-height: 1.05; margin-top: 2px; }
+.ovtile.low .ts { color: #c76f00; } .ovtile.zero .ts { color: var(--red); }
+.ovtile .tl { font-size: 10.5px; color: var(--muted); }
+.ovtile .ovbar { height: 4px; margin: 5px 2px 3px; }
+.ovtile .td { font-size: 10.5px; color: var(--muted); }
+.ovtile .tf { display: flex; justify-content: center; gap: 3px; margin-top: 3px; }
+.ovtile .badge { font-size: 10px; padding: 1px 6px; }
+body.theme-glass .ovtile { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--glass-shadow); }
+body.theme-glass .ovtile.low { background: rgba(255,240,215,.6); } body.theme-glass .ovtile.zero { background: rgba(255,225,225,.6); }
+/* liste */
+.ovgrid.view-list { grid-template-columns: 1fr; gap: 0; background: #fff; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+body.theme-glass .ovgrid.view-list { background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.ovrow { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr auto auto; align-items: center; gap: 10px; padding: 9px 12px;
+  border-bottom: 1px solid rgba(19,40,95,.07); border-left: 4px solid var(--green); cursor: pointer; }
+.ovrow:last-child { border-bottom: 0; }
+.ovrow.low { border-left-color: var(--orange); } .ovrow.zero { border-left-color: var(--red); }
+.ovrow .rn b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ovrow .rn small { color: var(--muted); font-size: 11.5px; }
+.ovrow .rb { height: 6px; background: #e7edf8; border-radius: 6px; overflow: hidden; }
+.ovrow .rb span { display: block; height: 100%; background: var(--navy); }
+.ovrow.low .rb span { background: var(--orange); } .ovrow.zero .rb span { background: var(--red); }
+.ovrow .rs { text-align: right; } .ovrow .rs b { display: block; font-size: 20px; font-weight: 900; color: var(--navy-d); line-height: 1; }
+.ovrow.low .rs b { color: #c76f00; } .ovrow.zero .rs b { color: var(--red); }
+.ovrow .rs small { font-size: 10.5px; color: var(--muted); }
+.ovrow .rf { display: flex; gap: 4px; align-items: center; justify-content: flex-end; min-width: 50px; flex-wrap: wrap; }
+@media (min-width: 700px) { .ovgrid.view-tiles { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .ovgrid.view-tiles { grid-template-columns: repeat(6, 1fr); } .ovtile .ts { font-size: 28px; } .ovtile .tn { font-size: 13px; } }
+
+.presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.presets button { background: #f3f6fc; color: var(--ink); border: 2px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; }
+.presets button b { display: block; font-size: 14px; }
+.presets button small { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+.presets button.on { border-color: var(--navy); background: #e8eefb; box-shadow: 0 0 0 3px rgba(23,54,138,.12); }
+
 </style>
 </head>
 <body class="theme-glass">
@@ -638,7 +719,7 @@ body:not(.role-admin) #teamTabs [data-tt="comptes"] { display: block; }
 <div id="app">
   <!-- ============ ACCUEIL ============ -->
   <section class="screen active" id="scrHome">
-    <div class="hero">
+    <div class="hero" id="secHero">
       <div class="hero-top">
         <div class="hero-logo"><img id="homeLogo" alt=""></div>
         <div class="hero-txt">
@@ -668,17 +749,31 @@ body:not(.role-admin) #teamTabs [data-tt="comptes"] { display: block; }
 
       <div class="card alert-card" id="homeAlert"></div>
 
-      <h3 class="sec">Actions rapides</h3>
-      <div class="qgrid">
-        <button class="qa" data-go="entry" type="button"><i>✏️</i><span>Saisir les données</span></button>
-        <button class="qa" data-act="generate" type="button"><i>🖼️</i><span>Générer l'image</span></button>
-        <button class="qa" data-go="track" type="button"><i>📈</i><span>Statistiques</span></button>
-        <button class="qa local-only" data-act="newday" type="button"><i>🌅</i><span>Nouvelle journée</span></button>
-        <button class="qa cloud-only staff-only" data-go="team" type="button"><i>📋</i><span>Suivi de saisie</span></button>
+      <div id="secOverview">
+        <div class="ov-head">
+          <h3 class="sec">🏙️ Vue générale des villes</h3>
+          <div class="ov-tools">
+            <div class="seg ov-view" id="ovView">
+              <button type="button" data-v="tiles" title="Petites tuiles">▦</button>
+              <button type="button" data-v="cards" title="Cartes">▭</button>
+              <button type="button" data-v="list" title="Liste">☰</button>
+            </div>
+            <button class="small ghost" data-act="homecustom" type="button" title="Personnaliser l'accueil">⚙️ Personnaliser</button>
+          </div>
+        </div>
+        <div class="filters ov-sort" id="ovSort">
+          <button class="chipbtn on" data-ov="ordre" type="button">Ordre</button>
+          <button class="chipbtn" data-ov="stock" type="button">Stock faible d'abord</button>
+          <button class="chipbtn" data-ov="nom" type="button">A → Z</button>
+        </div>
+        <div class="card ov-total" id="ovTotal"></div>
+        <div class="ovgrid" id="homeOverview"></div>
       </div>
 
-      <h3 class="sec">Villes à surveiller</h3>
-      <div class="card list" id="homeWatch"></div>
+      <div id="secWatch">
+        <h3 class="sec">Villes à surveiller</h3>
+        <div class="card list" id="homeWatch"></div>
+      </div>
     </div>
   </section>
 
@@ -847,7 +942,7 @@ body:not(.role-admin) #teamTabs [data-tt="comptes"] { display: block; }
           <button data-act="reset" type="button" class="danger local-only"><i>🧹</i><span>Réinitialiser<small>Revenir aux données d'exemple</small></span></button>
         </div>
       </div>
-      <p class="version">Bilan Poteaux · version 7.2</p>
+      <p class="version">Bilan Poteaux · version 7.5</p>
     </div>
   </section>
 
@@ -5452,8 +5547,120 @@ firebase/app/dist/esm/index.esm.js:
   }
 
   /* ---------- Accueil ---------- */
+  /* --- Affichage de l'accueil (réglable sur chaque appareil) --- */
+  /* Réglages tout faits de l'accueil */
+  const HOME_PRESETS = {
+    epure: { label: '✨ Épuré', desc: 'Bandeau du jour, alerte et tuiles de stock', view: 'tiles', sort: 'stock',
+      show: { hero: true, kpis: false, alert: true, total: false, overview: true, watch: false },
+      info: { bar: true, detail: false, eff: false, badges: true } },
+    complet: { label: '📋 Complet', desc: 'Tous les blocs et toutes les informations', view: 'tiles', sort: 'ordre',
+      show: { hero: true, kpis: true, alert: true, total: true, overview: true, watch: true },
+      info: { bar: true, detail: true, eff: true, badges: true } },
+    gestion: { label: '👷 Gestionnaire', desc: 'Mes villes et le stock de chaque ville', view: 'tiles', sort: 'ordre',
+      show: { hero: false, kpis: false, alert: false, total: false, overview: true, watch: false },
+      info: { bar: true, detail: false, eff: false, badges: true } },
+  };
+  const defaultPreset = () => (isGestU() ? 'gestion' : 'epure');
+  const HOME_DEFAULT = HOME_PRESETS.epure;
+  function homeCfg() {
+    const h = state.home || clone(HOME_PRESETS[defaultPreset()]);
+    return { view: h.view || HOME_DEFAULT.view, sort: h.sort || HOME_DEFAULT.sort,
+      show: Object.assign({}, HOME_DEFAULT.show, h.show || {}), info: Object.assign({}, HOME_DEFAULT.info, h.info || {}) };
+  }
+  function activePreset() {
+    const h = homeCfg();
+    return Object.keys(HOME_PRESETS).find((k) => { const p = HOME_PRESETS[k];
+      return p.view === h.view && p.sort === h.sort && JSON.stringify(p.show) === JSON.stringify(h.show) && JSON.stringify(p.info) === JSON.stringify(h.info); }) || '';
+  }
+  function applyPreset(k) {
+    const p = HOME_PRESETS[k]; if (!p) return;
+    state.home = { view: p.view, sort: p.sort, show: Object.assign({}, p.show), info: Object.assign({}, p.info) };
+    save(); refresh(); toast(`Affichage « ${p.label.replace(/^\S+ /, '')} » appliqué`);
+  }
+  function setHome(patch) { state.home = Object.assign(homeCfg(), patch); save(); refresh(); }
+  function applyHomeSections() {
+    const h = homeCfg();
+    const vis = { secHero: h.show.hero, homeKpis: h.show.kpis, homeAlert: h.show.alert, ovTotal: h.show.total, secOverview: h.show.overview, secWatch: h.show.watch };
+    Object.entries(vis).forEach(([id, on]) => { const el = $(id); if (el) el.classList.toggle('hidden', !on); });
+    $$('#ovView [data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === h.view));
+    $$('#ovSort [data-ov]').forEach((b) => b.classList.toggle('on', b.dataset.ov === h.sort));
+  }
+  function homeCustom() {
+    const h = homeCfg();
+    const ck = (grp, k, label) => `<label class="check"><input type="checkbox" data-grp="${grp}" data-k="${k}" ${h[grp][k] ? 'checked' : ''}> ${label}</label>`;
+    modal(`<h3>⚙️ Personnaliser l'accueil</h3>
+      <p class="hint">Réglage propre à cet appareil.</p>
+      <h4 class="mh">Réglages tout faits</h4>
+      <div class="presets" id="hcPresets">${Object.entries(HOME_PRESETS).map(([k, p]) => `<button type="button" data-p="${k}" class="${activePreset() === k ? 'on' : ''}"><b>${p.label}</b><small>${p.desc}</small></button>`).join('')}</div>
+      <h4 class="mh">Affichage des villes</h4>
+      <div class="seg three" id="hcView">${[['tiles', '▦ Petites tuiles'], ['cards', '▭ Cartes'], ['list', '☰ Liste']].map(([v, l]) => `<button type="button" data-v="${v}" class="${h.view === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <h4 class="mh">Informations sur chaque ville</h4>
+      ${ck('info', 'bar', 'Barre de stock')}${ck('info', 'detail', 'Implantés et clients')}${ck('info', 'eff', 'Efficacité')}${ck('info', 'badges', 'Badges (URGENCE, STOCK BAS…)')}
+      <h4 class="mh">Blocs affichés sur l'accueil</h4>
+      ${ck('show', 'hero', 'Bandeau du haut (efficacité, implantés, stock)')}${ck('show', 'kpis', 'Chiffres clés (clients, urgences)')}
+      ${ck('show', 'alert', 'Points d\'attention')}${ck('show', 'total', 'Résumé du stock')}${ck('show', 'overview', 'Vue générale des villes')}${ck('show', 'watch', 'Villes à surveiller')}`, [
+      { label: 'Par défaut', cls: 'ghost', fn: () => { applyPreset(defaultPreset()); } },
+      { label: 'Fermer', cls: 'green' }]);
+    $('modalBody').querySelectorAll('input[data-grp]').forEach((el) => {
+      el.onchange = () => { const c = homeCfg(); c[el.dataset.grp][el.dataset.k] = el.checked; setHome(c);
+        $$('#hcPresets [data-p]').forEach((x) => x.classList.toggle('on', x.dataset.p === activePreset())); };
+    });
+    $('hcPresets').onclick = (e) => {
+      const b = e.target.closest('[data-p]'); if (!b) return;
+      applyPreset(b.dataset.p); closeModal(); buzz(12);
+    };
+    $('hcView').onclick = (e) => {
+      const b = e.target.closest('[data-v]'); if (!b) return;
+      $$('#hcView [data-v]').forEach((x) => x.classList.toggle('on', x === b)); setHome({ view: b.dataset.v });
+    };
+  }
+  function renderOverview(R) {
+    const box = $('homeOverview'); if (!box) return;
+    applyHomeSections();
+    const H = homeCfg(); const ovSort = H.sort;
+    const maxStock = Math.max(1, ...R.rows.map((r) => r.stock));
+    let items = R.rows.map((r, i) => ({ r, i, c: state.cities[i] }));
+    if (ovSort === 'stock') items.sort((a, b) => a.r.stock - b.r.stock);
+    else if (ovSort === 'nom') items.sort((a, b) => a.r.name.localeCompare(b.r.name));
+    const low = R.rows.filter((r) => r.remark && r.remark.type === 'alerte').length;
+    const zero = R.rows.filter((r) => r.stock === 0).length;
+    $('ovTotal').innerHTML = `<div class="ovt"><b>${R.totals.stock}</b><span>poteaux en stock<br>dans ${plural(R.nbVilles, 'ville')}</span></div>
+      <div class="ovt"><b style="color:#2aa43a">${R.totals.implantes}</b><span>implantés<br>aujourd'hui</span></div>
+      <div class="ovt"><b style="color:${zero ? '#e0262b' : '#17368a'}">${zero}</b><span>ville${zero > 1 ? 's' : ''}<br>à stock 0</span></div>
+      <div class="ovt"><b style="color:${low ? '#f39a1e' : '#17368a'}">${low}</b><span>stock${low > 1 ? 's' : ''}<br>bas</span></div>`;
+    box.className = 'ovgrid view-' + H.view;
+    const I = H.info;
+    box.innerHTML = items.length ? items.map(({ r, i, c }) => {
+      const lvl = r.stock === 0 ? 'zero' : (r.remark && r.remark.type === 'alerte') ? 'low' : 'ok';
+      const stIcon = CLOUD && c ? `<span class="ovst">${c._st === 'valide' ? '✅' : c._st === 'brouillon' ? '✏️' : '⏳'}</span>` : '';
+      const bar = I.bar ? `<div class="ovbar"><span style="width:${Math.max(r.stock ? 4 : 0, (r.stock / maxStock) * 100)}%"></span></div>` : '';
+      const badgeS = I.badges && r.remark ? `<span class="badge ${r.remark.type === 'urgence' ? 'b-urg' : r.remark.type === 'alerte' ? 'b-alerte' : 'b-info'}">${esc(r.remark.text)}</span>` : '';
+      const effS = I.eff ? `<span class="badge b-${effCls(r.eff)}">${pct(r.eff)}</span>` : '';
+      if (H.view === 'tiles') {
+        return `<div class="ovtile ${lvl}" data-open="${i}" title="${esc(r.name.toUpperCase())} · ${r.stock} en stock">
+          <div class="tn">${esc(r.name.toUpperCase())}</div>${stIcon}
+          <div class="ts">${r.stock}</div><div class="tl">en stock</div>${bar}
+          ${I.detail ? `<div class="td">${r.implantes}/${r.besoin} impl.</div>` : ''}
+          ${effS || badgeS ? `<div class="tf">${effS}${I.badges && r.remark ? `<span class="badge ${r.remark.type === 'urgence' ? 'b-urg' : r.remark.type === 'alerte' ? 'b-alerte' : 'b-info'}" title="${esc(r.remark.text)}">${r.remark.type === 'urgence' ? '!' : r.remark.type === 'alerte' ? 'bas' : '✓'}</span>` : ''}</div>` : ''}</div>`;
+      }
+      if (H.view === 'list') {
+        return `<div class="ovrow ${lvl}" data-open="${i}"><div class="rn"><b>${esc(r.name.toUpperCase())}</b>${I.detail ? `<small>Impl. ${r.implantes}/${r.besoin} · Clients ${r.pris}/${r.aPrendre}</small>` : ''}</div>
+          ${I.bar ? `<div class="rb"><span style="width:${Math.max(r.stock ? 4 : 0, (r.stock / maxStock) * 100)}%"></span></div>` : ''}
+          <div class="rs"><b>${r.stock}</b><small>stock</small></div><div class="rf">${effS}${badgeS}${stIcon}</div></div>`;
+      }
+      const badge = r.remark ? `<span class="badge ${r.remark.type === 'urgence' ? 'b-urg' : r.remark.type === 'alerte' ? 'b-alerte' : 'b-info'}">${esc(r.remark.text)}</span>` : '';
+      const st = CLOUD && c ? `<span class="ovst st-${c._st === 'valide' ? 'valide' : c._st === 'brouillon' ? 'brouillon' : 'none'}" title="${c._st === 'valide' ? 'Saisie validée' : c._st === 'brouillon' ? 'Saisie en cours' : 'Pas encore saisi'}">${c._st === 'valide' ? '✅' : c._st === 'brouillon' ? '✏️' : '⏳'}</span>` : '';
+      return `<div class="ovcard ${lvl}" data-open="${i}">
+        <div class="ovtop"><b>${esc(r.name.toUpperCase())}</b>${st}</div>
+        <div class="ovstock"><b>${r.stock}</b><span>poteau${r.stock > 1 ? 'x' : ''} en stock</span></div>
+        ${bar}
+        ${I.detail ? `<div class="ovinfo">Implantés <b>${r.implantes}/${r.besoin}</b> · Clients <b>${r.pris}/${r.aPrendre}</b></div>` : ''}
+        ${effS || badgeS ? `<div class="ovfoot">${effS}${badgeS}</div>` : ''}</div>`;
+    }).join('') : '<div class="card empty">Aucune ville.</div>';
+  }
   function renderHome(R) {
     renderMyCities();
+    renderOverview(R);
     const h = new Date().getHours();
     $('homeHello').textContent = (h < 18 ? 'Bonjour' : 'Bonsoir') + ' · ' + (state.company || '');
     $('homeZone').textContent = String(state.zone || 'INTÉRIEUR').toUpperCase();
@@ -6373,7 +6580,7 @@ firebase/app/dist/esm/index.esm.js:
       { label: 'Annuler', cls: 'ghost' },
       { label: 'Réinitialiser', cls: 'red', fn: () => {
         const keep = { history: state.history, logo: state.logo, company: state.company, showCompany: state.showCompany,
-          seuilStock: state.seuilStock, effMode: state.effMode, theme: state.theme, textSize: state.textSize, haptics: state.haptics, entryView: state.entryView };
+          seuilStock: state.seuilStock, effMode: state.effMode, theme: state.theme, textSize: state.textSize, haptics: state.haptics, entryView: state.entryView, home: state.home };
         state = Object.assign(sampleState(), keep); save(); syncFields(); go('home');
       } },
     ]);
@@ -6383,7 +6590,7 @@ firebase/app/dist/esm/index.esm.js:
     openCity(state.cities.length - 1);
     setTimeout(() => $('cName').focus(), 300);
   }
-  const ACTIONS = { validatecity: () => validateCity(state.cities[cityIdx]), reopencity: () => validateCity(state.cities[cityIdx], true),
+  const ACTIONS = { homecustom: () => homeCustom(), validatecity: () => validateCity(state.cities[cityIdx]), reopencity: () => validateCity(state.cities[cityIdx], true),
     relance, newmember: () => memberForm(null), migrate: migrateLocal, migratefile: () => $('fMigrate').click(),
     toggleday: () => { const open = state.dayOpen === false; Cloud.writeDay(state.date, { open }).then(() => toast(open ? 'Journée rouverte' : 'Journée clôturée')).catch(fail); },
     teamcode: () => { const t = JSON.stringify(Cloud.getConfig(), null, 1); modal(`<h3>🔗 Code de connexion</h3><p class="hint">Envoyez ce code aux membres de l'équipe : dans leur application, Réglages › Travail en équipe › collez le code › Se connecter. Il ne contient aucun mot de passe.</p><textarea class="codebox" rows="9" readonly>${esc(t)}</textarea>`, [{ label: 'Fermer', cls: 'ghost' }, { label: 'Partager', cls: 'green', fn: () => shareText(t) }]); },
@@ -6567,7 +6774,7 @@ firebase/app/dist/esm/index.esm.js:
   let CLOUD = false, session = null, base = null, viewDate = todayIso(), syncMeta = null, pushTimer = null, composeTimer = null;
   let localState = null, logsUnsub = null, teamTab = 'suivi', settingUp = false, profileUnsub = null, logsCache = [];
   const model = { config: {}, cities: [], days: {}, entries: [], users: [] };
-  const PREF_KEYS = ['theme', 'textSize', 'haptics', 'entryView'];
+  const PREF_KEYS = ['theme', 'textSize', 'haptics', 'entryView', 'home'];
   const ENTRY_KEYS = ['stock', 'aPrendre', 'besoin', 'pris', 'implantes', 'ravit', 'remarkMode', 'remarkText', 'effOverride', 'prodOverride', 'nonPrisOverride'];
   const NUM_KEYS = ['stock', 'aPrendre', 'besoin', 'pris', 'implantes', 'ravit'];
   const DAY_KEYS = ['zone', 'ravitaillement', 'attentionOverride', 'effGlobalOverride', 'prodGlobalOverride', 'consommationOverride'];
@@ -7132,6 +7339,14 @@ firebase/app/dist/esm/index.esm.js:
     }
   });
   $('fMigrate').onchange = migrateFromFile;
+  $('ovSort').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ov]'); if (!b) return;
+    setHome({ sort: b.dataset.ov });
+  });
+  $('ovView').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    buzz(8); setHome({ view: b.dataset.v });
+  });
   $('teamTabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tt]'); if (!b) return; teamTab = b.dataset.tt; renderTeam(); });
   if (window.Cloud && Cloud.configured() && Cloud.init()) startCloud();
   syncFields();

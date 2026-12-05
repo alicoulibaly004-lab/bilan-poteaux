@@ -1,5 +1,5 @@
 /* Hors ligne : l'application fonctionne sans internet une fois ouverte une première fois */
-const CACHE = 'bilan-poteaux-v7.2';
+const CACHE = 'bilan-poteaux-v7.5';
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./sc-entry.png", "./sc-gen.png", "./sc-newday.png", "./sc-stats.png"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
