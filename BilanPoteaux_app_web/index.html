@@ -1127,6 +1127,32 @@ body.theme-pro .splash-bar span { background: #fff; }
 .ct{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;line-height:1.5}
 .ct-do{background:#fee4e2;color:#b42318}.ct-warn{background:#fef0c7;color:#93370d}.ct-ok{background:#d1fadf;color:#05603a}
 
+/* ---- v8.4 : onglets des réglages, comptes, extraction, confirmation du tampon ---- */
+.tabhide { display: none !important; }
+.settabs { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 12px; }
+body:not(.role-admin):not(.role-superviseur) .settabs { grid-template-columns: repeat(2, 1fr); }
+.trow.acc { align-items: flex-start; }
+.pwline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; }
+.linkbtn { all: unset; cursor: pointer; font-family: ui-monospace, Menlo, Consolas, monospace; background: #f2f4f7; border-radius: 6px; padding: 1px 8px; font-weight: 700; }
+.trow .warn, .ea .warn { color: #b54708; }
+.edlassoc { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f0f9ff; border: 1px solid #b9e6fe; font-size: 13px; }
+.edlassoc .ea { margin-top: 5px; } .edlassoc .ea.ok { color: #05603a; } .edlassoc .ea.todo { color: #93370d; }
+.benef { margin: 8px 0 10px; padding: 10px 12px; border-radius: 10px; background: #f0f9ff; border: 1px solid #b9e6fe; font-size: 13.5px; }
+.benef small { display: block; color: #475467; margin-top: 2px; }
+.confbox { border: 1px solid #e4e7ec; border-radius: 12px; overflow: hidden; margin: 8px 0; }
+.confbox > div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 9px 12px; border-top: 1px solid #f2f4f7; font-size: 14px; }
+.confbox > div:first-child { border-top: 0; }
+.confbox span { color: #667085; font-size: 13px; }
+.confbox small { color: #475467; }
+.seg.four { display: grid; grid-template-columns: repeat(4, 1fr); }
+.exfields { margin-top: 10px; }
+.exbtns { display: grid; gap: 8px; margin-bottom: 12px; }
+.exbtns .big { margin: 0; }
+body.role-gestionnaire .fab, body.role-edl .fab, body.role-gestionnaire .img-only, body.role-edl .img-only { display: none !important; }
+body.role-gestionnaire .bnav, body.role-edl .bnav { grid-template-columns: repeat(4, 1fr); }
+.trow.acc small b, .trow.acc .pwline b { display: inline; }
+.pwline .small { padding: 3px 10px; min-height: 0; font-size: 12px; line-height: 1.4; width: auto; }
+
 </style>
 </head>
 <body class="theme-pro compact">
@@ -1284,15 +1310,17 @@ body.theme-pro .splash-bar span { background: #fff; }
   <!-- ============ ÉQUIPE (administrateurs, superviseurs) ============ -->
   <section class="screen" id="scrTeam">
     <header class="appbar"><div class="ab-title"><button class="ab-back inline" data-go="track" type="button" aria-label="Retour au suivi">←</button> Équipe</div><div class="ab-sub" id="teamSub">Suivi de saisie, comptes et journal</div>
-      <div class="seg dark three" id="teamTabs"><button type="button" data-tt="suivi" class="on">📋 Suivi de saisie</button><button type="button" data-tt="comptes">👤 Comptes</button><button type="button" data-tt="journal">🕘 Journal</button></div></header>
+      <div class="seg dark" id="teamTabs"><button type="button" data-tt="suivi" class="on">📋 Suivi de saisie</button><button type="button" data-tt="journal">🕘 Journal</button></div></header>
     <div class="pad" id="teamBody"></div>
   </section>
 
   <!-- ============ RÉGLAGES ============ -->
   <section class="screen" id="scrSettings">
-    <header class="appbar"><div class="ab-title">Réglages</div><div class="ab-sub">Entreprise, calculs et données</div></header>
+    <header class="appbar"><div class="ab-title">Réglages</div><div class="ab-sub">Mon compte, comptes de l'équipe et paramètres</div></header>
     <div class="pad">
-      <div class="card cloud-only" id="accountCard">
+      <div class="seg settabs cloud-only" id="setTabs"><button type="button" data-st="compte" class="on">👤 Mon compte</button><button type="button" data-st="comptes" class="staff-only">👥 Comptes</button><button type="button" data-st="general">⚙️ Général</button></div>
+      <div class="cloud-only" id="accountsPane" data-tab="comptes"></div>
+      <div class="card cloud-only" id="accountCard" data-tab="compte">
         <h2>👤 Mon compte</h2>
         <div id="accountInfo"></div>
         <div class="row" style="flex-wrap:wrap;margin-top:10px">
@@ -1389,7 +1417,7 @@ body.theme-pro .splash-bar span { background: #fff; }
           <button data-act="reset" type="button" class="danger local-only"><i>🧹</i><span>Réinitialiser<small>Revenir aux données d'exemple</small></span></button>
         </div>
       </div>
-      <p class="version">Bilan Poteaux · version 8.3</p>
+      <p class="version">Bilan Poteaux · version 8.4</p>
       <p class="version"><button type="button" class="small ghost apk-only" data-act="checkupdate">⬆️ Vérifier les mises à jour</button></p>
     </div>
   </section>
@@ -1459,7 +1487,7 @@ window.DEFAULT_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPsAAAD7CAYAA
 
 </script>
 <script>
-window.APP_VERSION = { name: '8.3', code: 23 };
+window.APP_VERSION = { name: '8.4', code: 24 };
 
 </script>
 <script>
@@ -5780,6 +5808,7 @@ firebase/app/dist/esm/index.esm.js:
     b.set(FB.doc(db, 'users', uid), { name, login: id, role: 'admin', villes: [], active: true, createdAt: FB.serverTimestamp() });
     b.set(FB.doc(db, 'config', 'setup'), { by: uid, at: FB.serverTimestamp() });
     await b.commit();
+    await writeSecret(uid, id, pw).catch(() => {});
     return uid;
   }
 
@@ -5795,18 +5824,42 @@ firebase/app/dist/esm/index.esm.js:
       const prof = { name: m.name, login: m.login, role: m.role, villes: m.role === 'gestionnaire' || m.role === 'edl' ? m.villes : [],
         active: true, createdAt: FB.serverTimestamp() };
       if (m.role === 'edl') prof.societe = String(m.societe || '').slice(0, 40);
+      if (m.phone) prof.phone = String(m.phone).slice(0, 30);
       await FB.setDoc(FB.doc(db, 'users', uid), prof);
+      await writeSecret(uid, m.login, m.password).catch(() => {});
       return uid;
     } finally { FB.deleteApp(sec).catch(() => {}); }
   }
   const updateMember = (uid, data) => FB.updateDoc(FB.doc(db, 'users', uid), data);
 
-  async function changePassword(current, next) {
+  async function changePassword(current, next, login) {
     const u = auth.currentUser;
     const cred = FB.EmailAuthProvider.credential(u.email, current);
     await FB.reauthenticateWithCredential(u, cred);
     await FB.updatePassword(u, next);
+    await writeSecret(u.uid, login || u.email.split('@')[0], next).catch(() => {});
   }
+  /* Mot de passe connu de l'administrateur (collection protégée « secrets ») */
+  const writeSecret = (uid, login, pw) => FB.setDoc(FB.doc(db, 'secrets', uid),
+    { login: String(login || '').slice(0, 60), pw: String(pw), at: FB.serverTimestamp(), by: auth.currentUser.uid });
+  /* Réinitialisation par l'administrateur : connexion temporaire avec l'ancien mot de passe puis changement */
+  async function resetPassword(m) {
+    const sec = FB.initializeApp(conf, 'reset-' + Date.now());
+    const secAuth = FB.initializeAuth(sec, { persistence: FB.inMemoryPersistence });
+    if (g.FIREBASE_EMULATOR) FB.connectAuthEmulator(secAuth, g.FIREBASE_EMULATOR.auth, { disableWarnings: true });
+    try {
+      const cred = await FB.signInWithEmailAndPassword(secAuth, loginToEmail(m.login), m.oldPw);
+      await FB.updatePassword(cred.user, m.newPw);
+      await FB.signOut(secAuth);
+      await writeSecret(m.uid, m.login, m.newPw);
+    } finally { FB.deleteApp(sec).catch(() => {}); }
+  }
+  function subscribeSecrets(cb, onErr) {
+    const u = FB.onSnapshot(FB.collection(db, 'secrets'), (q) => { const o = {}; q.docs.forEach((d) => { o[d.id] = d.data(); }); cb(o); }, onErr);
+    unsubs.push(u);
+    return u;
+  }
+  const writeEdlInfo = (cityId, data) => FB.setDoc(FB.doc(db, 'edlinfo', cityId), Object.assign({ cityId }, data));
 
   /* ---------- Abonnements temps réel ---------- */
   function stopAll() { while (unsubs.length) { try { unsubs.pop()(); } catch (e) { /* ignore */ } } }
@@ -5828,6 +5881,11 @@ firebase/app/dist/esm/index.esm.js:
       if (h.edl) unsubs.push(FB.onSnapshot(scoped('edl'), (q) => h.edl(keep(q.docs.map((d) => d.data()))), err));
       if (h.movements) unsubs.push(FB.onSnapshot(scoped('movements'),
         (q) => h.movements(keep(q.docs.map((d) => Object.assign({ id: d.id }, d.data())))), err));
+    }
+    if (h.edlinfo) {
+      if (none) h.edlinfo([]);
+      else unsubs.push(FB.onSnapshot(cityIds ? FB.query(FB.collection(db, 'edlinfo'), FB.where('cityId', 'in', cityIds.slice(0, 30))) : FB.collection(db, 'edlinfo'),
+        (q) => h.edlinfo(q.docs.map((d) => d.data())), err));
     }
     if (withUsers) unsubs.push(FB.onSnapshot(FB.collection(db, 'users'), (q) => h.users(q.docs.map((d) => Object.assign({ uid: d.id }, d.data()))), err));
   }
@@ -5865,7 +5923,7 @@ firebase/app/dist/esm/index.esm.js:
   g.Cloud = {
     parseConfig, getConfig, setConfig, configured, embedded, init, loginToEmail, errMsg, onAuth, login, logout, currentUser,
     watchProfile, setupAdmin, createMember, updateMember, changePassword, subscribe, subscribeLogs, stopAll,
-    writeEntry, writeEdl, writeCity, writeDay, writeConfig, addLog, addMovement, getEntriesRange, batch,
+    writeEntry, writeEdl, writeCity, writeSecret, resetPassword, subscribeSecrets, writeEdlInfo, writeDay, writeConfig, addLog, addMovement, getEntriesRange, batch,
     ts: () => FB.serverTimestamp(),
     get projectId() { return conf && conf.projectId; },
   };
@@ -5980,7 +6038,11 @@ firebase/app/dist/esm/index.esm.js:
     const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
   }
-  function modal(html, actions) {
+  let modalLocked = false; const modalQueue = [];
+  function modal(html, actions, opts) {
+    opts = opts || {};
+    if (modalLocked && !opts.lock) { modalQueue.push([html, actions, opts]); return; }
+    modalLocked = !!opts.lock;
     $('modalBody').innerHTML = html;
     const box = $('modalActions'); box.innerHTML = '';
     (actions || [{ label: 'Fermer', cls: 'ghost' }]).forEach((a) => {
@@ -5991,7 +6053,10 @@ firebase/app/dist/esm/index.esm.js:
     });
     $('modal').classList.remove('hidden');
   }
-  function closeModal() { $('modal').classList.add('hidden'); }
+  function closeModal() {
+    $('modal').classList.add('hidden');
+    if (modalLocked) { modalLocked = false; const n = modalQueue.shift(); if (n) setTimeout(() => modal(n[0], n[1], n[2]), 80); }
+  }
   function buzz(ms) {
     if (state.haptics === false) return;
     try { if (navigator.vibrate) navigator.vibrate(ms || 10); } catch (e) { /* ignore */ }
@@ -6014,6 +6079,7 @@ firebase/app/dist/esm/index.esm.js:
     window.scrollTo(0, 0);
     if (name === 'track') renderTrack();
     if (name === 'team') renderTeam();
+    if (name === 'settings') applySetTab();
     hideTip();
     if (name === 'home' || name === 'entry') refresh();
   }
@@ -6292,6 +6358,9 @@ firebase/app/dist/esm/index.esm.js:
   }
 
   /* --- Stock tampon du prestataire (EDL) : attribution depuis le magasin ou retour --- */
+  // « SOCIÉTÉ — nom » sans répéter la société quand le nom la contient déjà
+  const accLabel = (a, soc) => { const so = String(a.societe || soc || ''); const n = String(a.name || ''); return n.toUpperCase().indexOf(so.toUpperCase()) === 0 && so ? n : (so ? so + ' — ' + n : n); };
+  const edlAccOf = (id) => (CLOUD ? (model.edlinfo || []).find((x) => x.cityId === id && !x.none) || null : null);
   function edlOf(id) {
     const m = CLOUD ? ((model.config || {}).edl || {}) : (state.edlMap || {});
     return m[id] || '';
@@ -6302,7 +6371,10 @@ firebase/app/dist/esm/index.esm.js:
     const r = Calc.compute(state).rows[i];
     let type = startType || 'tampon';
     const mag = r.magasin, tp = r.tampon, soc = edlOf(c.id) || 'EDL', p = cityParts(c.name);
+    const acc = edlAccOf(c.id);
     modal(`<div id="tpf"><h3>🚚 Stock tampon ${esc(soc)}</h3><p class="mv-city">${esc(p.main)} — magasin <b>${mag}</b> · tampon <b>${tp}</b></p>
+      <div class="benef">${acc ? `Prestataire : <b>${esc(accLabel(acc, soc))}</b><br><small>Compte <b>${esc(acc.login)}</b>${acc.phone ? ' · 📞 ' + esc(acc.phone) : ''}</small>`
+        : `<span class="warn">⚠️ Aucun compte prestataire (EDL) pour cette ville.</span><small>Demandez à l'administrateur de le créer avant d'attribuer du stock.</small>`}</div>
       <div class="seg two" id="tpType"><button type="button" data-t="tampon" class="on">→ Attribuer à l'EDL</button><button type="button" data-t="tampon_retour">← Retour au magasin</button></div>
       <div class="mvqty"><button type="button" data-d="-1">−</button><input id="tpQty" type="number" inputmode="numeric" min="1" placeholder="0"><button type="button" data-d="1">+</button></div>
       <p class="mv-after" id="tpAfter"></p>
@@ -6315,9 +6387,10 @@ firebase/app/dist/esm/index.esm.js:
         const com = $('tpCom').value.trim().slice(0, 200);
         const err = (m) => { $('tpErr').textContent = m; $('tpErr').classList.remove('hidden'); return false; };
         if (!(q >= 1)) return err('Indiquez une quantité (1 minimum).');
+        if (type === 'tampon' && !acc) return err('Aucun compte prestataire pour cette ville : attribution impossible.');
         if (type === 'tampon' && q > mag) return err(`Le magasin ne contient que ${mag} poteau(x).`);
         if (type === 'tampon_retour' && q > tp) return err(`Le tampon ne contient que ${tp} poteau(x).`);
-        applyTampon(i, type, q, com);
+        setTimeout(() => confirmTampon(i, type, q, com, { acc, soc, mag, tp, city: p.main }), 60);
       } }]);
     const upd = () => {
       const q = Math.max(0, Math.round(Calc.num($('tpQty').value)));
@@ -6330,7 +6403,21 @@ firebase/app/dist/esm/index.esm.js:
     if (startType) $$('#tpType [data-t]').forEach((x) => x.classList.toggle('on', x.dataset.t === startType));
     setTimeout(() => $('tpQty').focus(), 250);
   }
-  function applyTampon(i, type, q, com) {
+  /* Récapitulatif avant validation : à QUI le stock est attribué */
+  function confirmTampon(i, type, q, com, o) {
+    const give = type === 'tampon';
+    const who = o.acc ? `<b>${esc(accLabel(o.acc, o.soc))}</b><br><small>Compte ${esc(o.acc.login)}${o.acc.phone ? ' · 📞 ' + esc(o.acc.phone) : ''}</small>` : `<b>${esc(o.soc)}</b>`;
+    modal(`<h3>${give ? '🚚 Confirmer l\'attribution' : '↩️ Confirmer le retour au magasin'}</h3>
+      <div class="confbox"><div><span>Ville</span><b>${esc(o.city)}</b></div>
+        <div><span>${give ? 'Attribué à' : 'Repris à'}</span><div>${who}</div></div>
+        <div><span>Quantité</span><b>${q} poteau${q > 1 ? 'x' : ''}</b></div>
+        <div><span>Magasin</span><b>${o.mag} → ${give ? o.mag - q : o.mag + q}</b></div>
+        <div><span>Tampon EDL</span><b>${o.tp} → ${give ? o.tp + q : o.tp - q}</b></div>
+        ${com ? `<div><span>Commentaire</span><em>« ${esc(com)} »</em></div>` : ''}</div>`, [
+      { label: '‹ Modifier', cls: 'ghost', fn: () => { setTimeout(() => tamponMove(i, type), 60); } },
+      { label: '✅ Confirmer', cls: 'green', fn: () => { applyTampon(i, type, q, com, o.acc ? `${o.acc.societe || o.soc} (${o.acc.login})` : o.soc); } }]);
+  }
+  function applyTampon(i, type, q, com, who) {
     const c = state.cities[i];
     const n = (v) => Math.max(0, Math.round(Calc.num(v)));
     const old = n(c.stock), oldIn = n(c.tamponIn), oldOut = n(c.tamponOut);
@@ -6343,7 +6430,7 @@ firebase/app/dist/esm/index.esm.js:
       Cloud.writeEntry(entryPayload(c)).catch(fail);
       const bc = base && base.cities.find((x) => x.id === c.id);
       if (bc) { bc.stock = c.stock; bc.tamponIn = c.tamponIn; bc.tamponOut = c.tamponOut; bc.tampon0 = c.tampon0; }
-      queueLog(c, { stock: [old, c.stock], quantite: [0, (type === 'tampon' ? '→ EDL ' : '← magasin ') + q], commentaire: ['', com || '—'] }, type);
+      queueLog(c, { stock: [old, c.stock], quantite: [0, (type === 'tampon' ? '→ EDL ' : '← magasin ') + q], prestataire: ['', who || '—'], commentaire: ['', com || '—'] }, type);
       flushLogs();
     } else {
       c.seen = state.date;
@@ -6626,6 +6713,7 @@ firebase/app/dist/esm/index.esm.js:
     $('btnNextCity').onclick = () => {
       if (step(1) < 0) {
         closeCity(); buzz(20);
+        if (!canImage()) { toast('Saisie terminée ✓'); return; }
         modal('<h3>✅ Saisie terminée</h3><p>Toutes les villes ont été parcourues. Voulez-vous générer l\'image du bilan maintenant ?</p>', [
           { label: 'Plus tard', cls: 'ghost' }, { label: '🖼️ Générer', cls: 'green', fn: () => { setTimeout(generateChecked, 50); } }]);
       }
@@ -6672,7 +6760,7 @@ firebase/app/dist/esm/index.esm.js:
           ${R.urgences.length ? `<span class="badge b-urg">${plural(R.urgences.length, 'urgence')}</span>` : ''}
         </div>
         <div class="hacts">
-          <button type="button" data-h="view" data-i="${i}">🖼️ Image</button>
+          <button type="button" class="img-only" data-h="view" data-i="${i}">🖼️ Image</button>
           <button type="button" class="ghost local-only" data-h="load" data-i="${i}">✏️ Reprendre</button>
           <button type="button" class="del local-only" data-h="del" data-i="${i}">🗑️</button>
         </div></div>`;
@@ -6690,10 +6778,11 @@ firebase/app/dist/esm/index.esm.js:
     $('zoneFilter').innerHTML = zs.length > 1 ? zs.map((z) => `<button class="chipbtn ${z === statZone ? 'on' : ''}" data-z="${esc(z)}" type="button">📍 ${esc(z)}</button>`).join('') : '';
     const entries = Stats.collect(subsetState(state), period, todayIso() > state.date ? todayIso() : state.date, statZone);
     const S = Stats.summarize(entries);
-    if (!entries.length) { $('statsBody').innerHTML = '<button class="big periodbtn" data-act="periodimg" type="button">🖼️ Image du bilan hebdomadaire / mensuel</button><div class="card empty">Aucune donnée sur la période.</div>'; return; }
+    const topBtns = `<div class="exbtns"><button class="big ghost" data-act="extract" type="button">📤 Extraction : jour, semaine, mois ou période</button>
+      <button class="big periodbtn img-only" data-act="periodimg" type="button">🖼️ Image du bilan hebdomadaire / mensuel</button></div>`;
+    if (!entries.length) { $('statsBody').innerHTML = topBtns + '<div class="card empty">Aucune donnée sur la période.</div>'; return; }
     const few = entries.length < 2 ? '<p class="hint center">Les courbes deviendront parlantes après quelques jours de bilans archivés.</p>' : '';
-    $('statsBody').innerHTML = `
-      <button class="big periodbtn" data-act="periodimg" type="button">🖼️ Image du bilan hebdomadaire / mensuel</button>
+    $('statsBody').innerHTML = `${topBtns}
       <div class="sgrid">
         <div class="stile"><b>${S.tot.implantes}</b><span>poteaux implantés</span></div>
         <div class="stile"><b>${Calc.pct(S.tot.eff)}</b><span>efficacité (${S.tot.implantes}/${S.tot.besoin})</span></div>
@@ -6755,7 +6844,10 @@ firebase/app/dist/esm/index.esm.js:
   /* ---------- Génération de l'image ---------- */
   let lastDataUrl = null, lastData = null, lastPeriod = null;
 
+  const canImage = () => !isFieldU();
+  const NO_IMG = 'La génération d\'images est réservée à l\'administrateur et au superviseur';
   function choosePeriod() {
+    if (!canImage()) { toast(NO_IMG); return; }
     const today = todayIso() > state.date ? todayIso() : state.date;
     const zone = statZone || String(state.zone || '').trim().toUpperCase();
     const list = Stats.periods(today).map((p) => ({ p, n: Stats.collectRange(subsetState(state), p.from, p.to, zone).length }));
@@ -6767,6 +6859,7 @@ firebase/app/dist/esm/index.esm.js:
   }
 
   async function generatePeriod(p, zone) {
+    if (!canImage()) { toast(NO_IMG); return; }
     const entries = Stats.collectRange(subsetState(state), p.from, p.to, zone);
     if (!entries.length) { toast('Aucun bilan sur cette période'); return; }
     $('loader').classList.remove('hidden');
@@ -6781,10 +6874,97 @@ firebase/app/dist/esm/index.esm.js:
       lastData = null;
       $('pvImg').src = lastDataUrl;
       $('pvSub').textContent = `${p.label} · ${zone}`;
-      $('pvHint').textContent = `Bilan ${p.kind === 'MENSUEL' ? 'mensuel' : 'hebdomadaire'} : ${plural(entries.length, 'jour')} de bilan pris en compte.`;
+      $('pvHint').textContent = `Bilan ${String(p.kind).toLowerCase()} : ${plural(entries.length, 'jour')} de bilan pris en compte.`;
       $('pvWrap').classList.remove('zoom');
       go('preview');
     } catch (e) { toast('Erreur : ' + e.message); } finally { $('loader').classList.add('hidden'); }
+  }
+
+  /* ---------- Extraction : journalière, hebdomadaire, mensuelle ou période au choix ---------- */
+  let exType = 'jour';
+  function extraction() {
+    const today = todayIso();
+    const zone = statZone || String(state.zone || '').trim().toUpperCase();
+    const acts = [{ label: 'Fermer', cls: 'ghost' }];
+    if (canImage()) acts.push({ label: '🖼️ Image', cls: 'ghost', fn: () => run('img') });
+    acts.push({ label: '📊 Excel', cls: 'green', fn: () => run('xlsx') });
+    modal(`<h3>📤 Extraction</h3><p class="hint">Zone ${esc(zone)}${isFieldU() ? ' · vos villes uniquement' : ''}</p>
+      <div class="seg four" id="exType">${[['jour', 'Jour'], ['semaine', 'Semaine'], ['mois', 'Mois'], ['periode', 'Période']].map(([k, l]) => `<button type="button" data-x="${k}" class="${k === exType ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div id="exFields" class="exfields"></div><p class="mv-after" id="exInfo"></p><div class="lg-err hidden" id="exErr"></div>`, acts);
+    const fields = () => {
+      const m = today.slice(0, 7);
+      $('exFields').innerHTML = exType === 'jour' ? `<label>Date<input type="date" id="exD" value="${today}" max="${today}"></label>`
+        : exType === 'semaine' ? `<label>Semaine contenant le<input type="date" id="exD" value="${today}" max="${today}"></label>`
+          : exType === 'mois' ? `<label>Mois<input type="month" id="exM" value="${m}" max="${m}"></label>`
+            : `<div class="grid2"><label>Du<input type="date" id="exF" value="${Stats.isoMinus(today, 6)}" max="${today}"></label><label>Au<input type="date" id="exT" value="${today}" max="${today}"></label></div>`;
+      $$('#exFields input').forEach((i) => { i.oninput = info; });
+      info();
+    };
+    const info = () => { const p = range(); $('exInfo').innerHTML = p ? `${esc(p.label)}<br><small>Du ${esc(Calc.formatDateFr(p.from))} au ${esc(Calc.formatDateFr(p.to))}</small>` : ''; };
+    const range = () => {
+      const iso = Stats.isoOf;
+      if (exType === 'jour') { const d = ($('exD') || {}).value; return d ? { kind: 'JOURNALIER', label: `Bilan du ${Calc.formatDateFr(d)}`, from: d, to: d } : null; }
+      if (exType === 'semaine') {
+        const d = ($('exD') || {}).value; if (!d) return null;
+        const [y, mo, da] = d.split('-').map(Number); const t = new Date(y, mo - 1, da); const dow = (t.getDay() + 6) % 7;
+        const from = iso(new Date(y, mo - 1, da - dow)); let to = iso(new Date(y, mo - 1, da - dow + 6)); if (to > today) to = today;
+        return { kind: 'HEBDOMADAIRE', label: `Semaine du ${Calc.formatDateFr(from)}`, from, to };
+      }
+      if (exType === 'mois') {
+        const v = ($('exM') || {}).value; if (!v) return null;
+        const [y, mo] = v.split('-').map(Number); const from = iso(new Date(y, mo - 1, 1)); let to = iso(new Date(y, mo, 0)); if (to > today) to = today;
+        const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+        return { kind: 'MENSUEL', label: `Mois de ${MO[mo - 1]} ${y}`, from, to };
+      }
+      const f = ($('exF') || {}).value, t = ($('exT') || {}).value;
+      if (!f || !t) return null;
+      return f <= t ? { kind: 'DE PÉRIODE', label: 'Période choisie', from: f, to: t } : { kind: 'DE PÉRIODE', label: 'Période choisie', from: t, to: f };
+    };
+    const run = (fmt) => {
+      const p = range();
+      if (!p) { $('exErr').textContent = 'Choisissez les dates.'; $('exErr').classList.remove('hidden'); return false; }
+      ensureHistory(p.from).then(() => (fmt === 'img' ? extractImage(p, zone) : extractXlsx(p, zone)));
+      return undefined;
+    };
+    $('exType').onclick = (e) => { const b = e.target.closest('[data-x]'); if (!b) return; exType = b.dataset.x; $$('#exType [data-x]').forEach((x) => x.classList.toggle('on', x === b)); fields(); };
+    fields();
+  }
+  function extractImage(p, zone) {
+    if (p.kind !== 'JOURNALIER') { generatePeriod(p, zone); return; }
+    const src = subsetState(state);
+    const h = src.date === p.from ? src : ((src.history || []).find((x) => x.data && x.data.date === p.from) || {}).data;
+    if (!h) { toast('Aucun bilan pour cette date'); return; }
+    generate(h);
+  }
+  function extractXlsx(p, zone) {
+    const days = Stats.collectRange(subsetState(state), p.from, p.to, zone);
+    if (!days.length) { toast('Aucun bilan sur cette période'); return; }
+    const fmt = (v) => (v === null || v === undefined || !isFinite(v) ? '' : Math.round(v));
+    const C = new Map();
+    days.forEach((d) => d.R.rows.forEach((r) => {
+      const k = r.name.toUpperCase();
+      const c = C.get(k) || { name: k, aPrendre: 0, pris: 0, nonPris: 0, besoin: 0, implantes: 0, ravit: 0, urg: 0, stockFin: 0 };
+      c.aPrendre += r.aPrendre; c.pris += r.pris; c.nonPris += r.nonPris; c.besoin += r.besoin; c.implantes += r.implantes; c.ravit += r.ravit;
+      if (r.remark && r.remark.type === 'urgence') c.urg++;
+      c.stockFin = r.stock; C.set(k, c);
+    }));
+    const list = Array.from(C.values()).sort((a, b) => a.name.localeCompare(b.name));
+    const T = list.reduce((t, c) => { ['aPrendre', 'pris', 'nonPris', 'besoin', 'implantes', 'ravit', 'urg', 'stockFin'].forEach((k) => { t[k] += c[k]; }); return t; },
+      { name: 'TOTAL', aPrendre: 0, pris: 0, nonPris: 0, besoin: 0, implantes: 0, ravit: 0, urg: 0, stockFin: 0 });
+    const line = (c) => [c.name, c.aPrendre, c.pris, c.nonPris, c.besoin, c.implantes, fmt(c.besoin > 0 ? (c.implantes / c.besoin) * 100 : null), c.ravit, c.stockFin, c.urg];
+    const synth = [[`BILAN ${p.kind} DES POTEAUX – ${zone}`], [`${p.label} · du ${Calc.formatDateFr(p.from)} au ${Calc.formatDateFr(p.to)} · ${plural(days.length, 'jour')} de bilan`],
+      [`Extrait le ${Calc.formatDateFr(todayIso())}${session ? ' par ' + session.name : ''}`], [],
+      ['Ville', 'Clients à prendre', 'Clients pris en charge', 'Non pris en charge', 'Besoin poteaux', 'Poteaux implantés', 'Efficacité %', 'Entrées en stock', 'Stock fin de période', 'Jours en urgence']]
+      .concat(list.map(line)).concat([line(T)]);
+    const det = [HEAD];
+    days.forEach((d) => {
+      d.R.rows.forEach((r) => det.push([d.date, zone, r.name.toUpperCase(), r.stock, r.ravit, r.remark ? r.remark.text : '', r.aPrendre, r.besoin, r.pris, r.implantes, r.nonPris, fmt(r.eff), fmt(r.prod)]));
+      det.push([d.date, zone, 'TOTAL', d.R.totals.stock, d.R.ravitaillement, '', d.R.totals.aPrendre, d.R.totals.besoin, d.R.totals.pris, d.R.totals.implantes, d.R.totals.nonPris, fmt(d.R.effGlobal), fmt(d.R.prodGlobal)]);
+    });
+    const data = XlsxIO.writeXlsx([{ name: 'Synthèse', rows: synth, widths: [24, 14, 16, 16, 14, 14, 12, 14, 16, 14] },
+      { name: 'Détail par jour', rows: det, widths: [12, 13, 22, 11, 14, 18, 14, 13, 16, 14, 14, 12, 13] }]);
+    const kind = { JOURNALIER: 'jour', HEBDOMADAIRE: 'semaine', MENSUEL: 'mois' }[p.kind] || 'periode';
+    deliverFile(data, `extraction_${kind}_${p.from}${p.to !== p.from ? '_' + p.to : ''}.xlsx`, XLSX_MIME);
   }
 
   function periodText(P) {
@@ -6808,6 +6988,7 @@ firebase/app/dist/esm/index.esm.js:
     return L.join('\n');
   }
   function generateChecked() {
+    if (!canImage()) { toast(NO_IMG); return; }
     const R = Calc.compute(subsetState(state));
     if (!R.anomalies) return generate();
     const items = R.rows.filter((r) => r.anomalies.length)
@@ -6819,6 +7000,7 @@ firebase/app/dist/esm/index.esm.js:
   }
 
   async function generate(data) {
+    if (!canImage()) { toast(NO_IMG); return; }
     const src = data || subsetState(state);
     if (!src.cities || !src.cities.length) { toast('Ajoutez au moins une ville'); return; }
     $('loader').classList.remove('hidden');
@@ -7239,7 +7421,7 @@ firebase/app/dist/esm/index.esm.js:
     setTimeout(() => $('cName').focus(), 300);
   }
   const ACTIONS = { homecustom: () => homeCustom(), stockmove: () => stockMove(cityIdx), tamponmove: () => tamponMove(cityIdx), edlbulk: () => edlBulk(), validatecity: () => validateCity(state.cities[cityIdx]), reopencity: () => validateCity(state.cities[cityIdx], true),
-    relance, myinfo: () => myInfo(), checkupdate: () => checkUpdate(true), newmember: () => memberForm(null), migrate: migrateLocal, migratefile: () => $('fMigrate').click(),
+    relance, extract: () => extraction(), myinfo: () => myInfo(), checkupdate: () => checkUpdate(true), newmember: () => memberForm(null), migrate: migrateLocal, migratefile: () => $('fMigrate').click(),
     toggleday: () => { const open = state.dayOpen === false; Cloud.writeDay(state.date, { open }).then(() => toast(open ? 'Journée rouverte' : 'Journée clôturée')).catch(fail); },
     teamcode: () => { const t = JSON.stringify(Cloud.getConfig(), null, 1); modal(`<h3>🔗 Code de connexion</h3><p class="hint">Envoyez ce code aux membres de l'équipe : dans leur application, Réglages › Travail en équipe › collez le code › Se connecter. Il ne contient aucun mot de passe.</p><textarea class="codebox" rows="9" readonly>${esc(t)}</textarea>`, [{ label: 'Fermer', cls: 'ghost' }, { label: 'Partager', cls: 'green', fn: () => shareText(t) }]); },
     srvconnect: () => { const c = Cloud.parseConfig($('srvConf').value); if (!c) { toast('Code de connexion invalide'); return; } Cloud.setConfig(c); toast('Connexion au serveur…'); setTimeout(() => location.reload(), 400); },
@@ -7249,7 +7431,7 @@ firebase/app/dist/esm/index.esm.js:
       { label: 'Annuler', cls: 'ghost' }, { label: 'Changer', cls: 'green', fn: () => {
         const e = (m) => { $('pwErr').textContent = m; $('pwErr').classList.remove('hidden'); return false; };
         if ($('pw1').value.length < 8) return e('8 caractères minimum.'); if ($('pw1').value !== $('pw2').value) return e('Les deux mots de passe sont différents.');
-        Cloud.changePassword($('pw0').value, $('pw1').value).then(() => { closeModal(); toast('Mot de passe changé ✓'); }).catch((er) => e(Cloud.errMsg(er))); return false; } }]),
+        Cloud.changePassword($('pw0').value, $('pw1').value, session && session.login).then(() => { closeModal(); toast('Mot de passe changé ✓'); }).catch((er) => e(Cloud.errMsg(er))); return false; } }]),
     periodimg: choosePeriod, xlsimport: () => $('fXls').click(), closeimport: closeImport, template: downloadTemplate, generate: generateChecked, csvday: () => exportCsv('day'), csvhist: () => exportCsv('hist'), newday: newDay, export: exportData, import: () => $('fImport').click(), help, reset,
     back: () => go(previous === 'preview' ? 'home' : previous), closecity: closeCity };
 
@@ -7336,16 +7518,19 @@ firebase/app/dist/esm/index.esm.js:
 
   /* ---------- Clics globaux ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-act],[data-open],[data-member],[data-detail],[data-askedl]');
+    const t = e.target.closest('[data-go],[data-act],[data-open],[data-member],[data-detail],[data-askedl],[data-pwshow],[data-pwreset],[data-st]');
     if (!t) return;
     if (t.dataset.go) { buzz(6); go(t.dataset.go); }
     else if (t.dataset.act && ACTIONS[t.dataset.act]) ACTIONS[t.dataset.act]();
     else if (t.dataset.open !== undefined) openCity(Number(t.dataset.open));
     else if (t.dataset.detail !== undefined) { buzz(6); cityDetail(Number(t.dataset.detail)); }
+    else if (t.dataset.pwshow) { const id = t.dataset.pwshow; if (shownPw.has(id)) shownPw.delete(id); else shownPw.add(id); renderAccounts(); }
+    else if (t.dataset.pwreset) resetPw(t.dataset.pwreset);
+    else if (t.dataset.st) { setTab = t.dataset.st; applySetTab(); }
     else if (t.dataset.askedl) { const u = model.users.find((x) => x.uid === t.dataset.askedl); if (u) askEdlFor(u.villes || [], u.name); }
     else if (t.dataset.member) memberForm(model.users.find((u) => u.uid === t.dataset.member));
   });
-  $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+  $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal' && !modalLocked) closeModal(); });
   $('homeDate').onclick = () => { go('entry'); setTimeout(() => { try { $('fDate').showPicker(); } catch (e) { $('fDate').focus(); } }, 50); };
   $('btnBannerNewDay').onclick = newDay;
   $('btnAddCity').onclick = addCity;
@@ -7356,7 +7541,7 @@ firebase/app/dist/esm/index.esm.js:
 
   /* Bouton retour Android */
   window.handleBack = function () {
-    if (!$('modal').classList.contains('hidden')) { closeModal(); return true; }
+    if (!$('modal').classList.contains('hidden')) { if (!modalLocked) closeModal(); return true; }
     if ($('scrCity').classList.contains('open')) { closeCity(); return true; }
     if ($('scrImport').classList.contains('open')) { closeImport(); return true; }
     if (!$('tip').classList.contains('hidden')) { hideTip(); return true; }
@@ -7460,7 +7645,8 @@ firebase/app/dist/esm/index.esm.js:
      ===================================================================== */
   let CLOUD = false, session = null, base = null, viewDate = todayIso(), syncMeta = null, pushTimer = null, composeTimer = null;
   let localState = null, logsUnsub = null, teamTab = 'suivi', settingUp = false, profileUnsub = null, logsCache = [];
-  const model = { config: {}, cities: [], days: {}, entries: [], users: [], movements: [], edl: [] };
+  const model = { config: {}, cities: [], days: {}, entries: [], users: [], movements: [], edl: [], edlinfo: [] };
+  let secrets = {}, shownPw = new Set(), usersLoaded = false, edlInfoLoaded = false, histFrom = null, dataWaiter = null, pendingPw = null, phoneAsking = false, setTab = 'compte';
   const PREF_KEYS = ['theme', 'textSize', 'haptics', 'entryView', 'home', 'compact', 'designV8'];
   const ENTRY_KEYS = ['stock', 'aPrendre', 'besoin', 'pris', 'implantes', 'ravit', 'remarkMode', 'remarkText', 'effOverride', 'prodOverride', 'nonPrisOverride', 'tampon0', 'tamponIn', 'tamponOut'];
   const NUM_KEYS = ['stock', 'aPrendre', 'besoin', 'pris', 'implantes', 'ravit', 'tampon0', 'tamponIn', 'tamponOut'];
@@ -7469,7 +7655,7 @@ firebase/app/dist/esm/index.esm.js:
   const CONF_KEYS = ['company', 'seuilStock', 'effMode', 'showCompany', 'logo'];
   const FIELD_LABELS = { stock: 'Stock', aPrendre: 'Clients à prendre', besoin: 'Besoin poteaux', pris: 'Clients pris', implantes: 'Poteaux implantés',
     ravit: 'Ravitaillement', remarkMode: 'Remarque', remarkText: 'Texte remarque', effOverride: 'Efficacité forcée', prodOverride: 'Productivité forcée',
-    nonPrisOverride: 'Non pris forcé', name: 'Nom', quantite: 'Quantité', commentaire: 'Commentaire', tampon0: 'Tampon début', tamponIn: 'Tampon attribué', tamponOut: 'Tampon retourné' };
+    nonPrisOverride: 'Non pris forcé', name: 'Nom', quantite: 'Quantité', commentaire: 'Commentaire', tampon0: 'Tampon début', prestataire: 'Prestataire', tamponIn: 'Tampon attribué', tamponOut: 'Tampon retourné' };
   const ROLE_LABELS = { admin: 'Administrateur', superviseur: 'Superviseur', gestionnaire: 'Gestionnaire de stock', edl: 'Prestataire (EDL)' };
   const isAdminU = () => !CLOUD || (session && session.role === 'admin');
   const isGestU = () => CLOUD && session && session.role === 'gestionnaire';
@@ -7795,6 +7981,23 @@ firebase/app/dist/esm/index.esm.js:
             <span class="st ${late && st !== 'valide' ? 'st-late' : 'st-' + st}">${late && st !== 'valide' ? '⏰ En retard' : lbl}</span></div>`;
         }).join('') || '<div class="empty">Aucune ville.</div>'}</div>`;
     } else if (teamTab === 'comptes') {
+      renderAccounts(body);
+    } else {
+      renderJournal(body);
+    }
+  }
+  function applySetTab() {
+    if (!CLOUD) setTab = 'general';
+    if (setTab === 'comptes' && !(session && (session.role === 'admin' || session.role === 'superviseur'))) setTab = 'compte';
+    $$('#setTabs [data-st]').forEach((b) => b.classList.toggle('on', b.dataset.st === setTab));
+    $$('#scrSettings .pad > *').forEach((el) => { if (el.id !== 'setTabs') el.classList.toggle('tabhide', (el.dataset.tab || 'general') !== setTab); });
+    if (setTab === 'comptes') renderAccounts();
+  }
+  function renderAccounts(box) {
+    const body = box || $('accountsPane'); if (!body || !CLOUD || !session) return;
+    if (!box && setTab !== 'comptes') return;
+    const admin = isAdminU();
+    {
       const name = (id) => { const c = state.cities.find((x) => x.id === id) || model.cities.find((x) => x.id === id); return c ? String(c.name).toUpperCase() : '?'; };
       const order = { admin: 0, superviseur: 1, gestionnaire: 2, edl: 3 };
       const users = model.users.slice().sort((a, b) => (b.active !== false) - (a.active !== false) || order[a.role] - order[b.role] || String(a.name).localeCompare(String(b.name)));
@@ -7805,13 +8008,23 @@ firebase/app/dist/esm/index.esm.js:
           return g.length ? `<div class="banner" style="margin-top:12px">🚚 <div>Gestionnaires dont une ville n'a pas encore de compte prestataire :
             ${g.map((u) => `<button type="button" class="small ghost" data-askedl="${esc(u.uid)}">${esc(u.name)}</button>`).join(' ')}</div></div>` : ''; })() : ''}
         ${free.length ? `<div class="banner" style="margin-top:12px">⚠️ <div>Villes sans gestionnaire : <b>${free.map((c) => esc(String(c.name).toUpperCase())).join(', ')}</b></div></div>` : ''}
-        <div class="card list" style="margin-top:12px">${users.map((u) => `<div class="trow" ${admin ? `data-member="${esc(u.uid)}"` : ''}>
+        <div class="card list" style="margin-top:12px">${users.map((u) => {
+          const sc = secrets[u.uid];
+          const pw = !admin ? '' : sc ? `<span class="pwline">🔑 Mot de passe : <button type="button" class="linkbtn" data-pwshow="${esc(u.uid)}">${shownPw.has(u.uid) ? esc(sc.pw) : '••••••••'} 👁</button>
+            <button type="button" class="small ghost" data-pwreset="${esc(u.uid)}">Réinitialiser</button></span>`
+            : `<span class="pwline muted">🔑 Mot de passe : inconnu (enregistré à sa prochaine connexion) <button type="button" class="small ghost" data-pwreset="${esc(u.uid)}">Réinitialiser</button></span>`;
+          return `<div class="trow acc" ${admin ? `data-member="${esc(u.uid)}"` : ''}>
           <div class="avatar ${u.active === false ? 'idle' : ''}">${esc(initials(u.name))}</div>
           <div class="grow"><b>${esc(u.name)} <span class="rolechip r-${u.active === false ? 'off' : u.role}">${u.active === false ? 'Désactivé' : ROLE_LABELS[u.role] || u.role}</span></b>
-            <small>Identifiant : ${esc(u.login || '')}${u.role === 'gestionnaire' || u.role === 'edl' ? ' · Villes : ' + ((u.villes || []).map(name).join(', ') || 'aucune') : ''}${u.societe ? ' · ' + esc(u.societe) : ''}${u.phone ? ' · 📞 ' + esc(u.phone) : ''}</small></div>
-          ${admin ? '<span class="chev">›</span>' : ''}</div>`).join('') || '<div class="empty">Aucun compte.</div>'}</div>
-        <p class="hint">Mot de passe oublié : désactivez le compte puis créez-en un nouveau (identifiant différent). Chaque personne peut changer son mot de passe dans Réglages › Mon compte.</p>`;
-    } else {
+            <small>Identifiant : <b>${esc(u.login || '')}</b> · ${u.phone ? '📞 ' + esc(u.phone) : '<span class="warn">📞 non renseigné</span>'}${u.role === 'gestionnaire' || u.role === 'edl' ? ' · Villes : ' + ((u.villes || []).map(name).join(', ') || 'aucune') : ''}${u.societe ? ' · ' + esc(u.societe) : ''}</small>
+            ${pw}</div>
+          ${admin ? '<span class="chev">›</span>' : ''}</div>`;
+        }).join('') || '<div class="empty">Aucun compte.</div>'}</div>
+        <p class="hint">${admin ? 'Touchez un compte pour le modifier. « Réinitialiser » donne un nouveau mot de passe à la personne en cas de souci.' : 'Consultation uniquement.'}</p>`;
+    }
+  }
+  function renderJournal(body) {
+    {
       body.innerHTML = `<div class="card"><div class="grid2"><label>Ville<select id="lgCity"><option value="">Toutes</option>${model.cities.map((c) => `<option value="${esc(c.id)}">${esc(String(c.name).toUpperCase())}</option>`).join('')}</select></label>
         <label>Personne<select id="lgUser"><option value="">Toutes</option>${model.users.map((u) => `<option value="${esc(u.uid)}">${esc(u.name)}</option>`).join('')}</select></label></div></div>
         <div class="card list" id="logList"><div class="empty">Chargement du journal…</div></div>`;
@@ -7823,7 +8036,7 @@ firebase/app/dist/esm/index.esm.js:
   function renderLogs() {
     const box = $('logList'); if (!box) return;
     const fc = $('lgCity') ? $('lgCity').value : '', fu = $('lgUser') ? $('lgUser').value : '';
-    const ACT = { tampon: '🚚 a attribué du stock tampon à', tampon_retour: '↩️ a repris du stock tampon à', entree: '📦 a fait une entrée en stock à', retrait: '📤 a fait un retrait de stock à', modif: 'a modifié', validation: '✅ a validé', reouverture: '🔓 a rouvert', creation: '➕ a créé', suppression: '🗑️ a supprimé' };
+    const ACT = { reinit_mdp: '🔑 a réinitialisé le mot de passe du', tampon: '🚚 a attribué du stock tampon à', tampon_retour: '↩️ a repris du stock tampon à', entree: '📦 a fait une entrée en stock à', retrait: '📤 a fait un retrait de stock à', modif: 'a modifié', validation: '✅ a validé', reouverture: '🔓 a rouvert', creation: '➕ a créé', suppression: '🗑️ a supprimé' };
     const rows = logsCache.filter((l) => (!fc || l.cityId === fc) && (!fu || l.uid === fu));
     box.innerHTML = rows.length ? rows.map((l) => {
       const d = tsDate(l.at);
@@ -7857,9 +8070,11 @@ firebase/app/dist/esm/index.esm.js:
       ${isNew ? `<label>Identifiant de connexion<input id="mfLogin" autocapitalize="none" placeholder="ex : kone.ali"></label>
       <label>Mot de passe provisoire (8 caractères minimum)<input id="mfPw" type="text" minlength="8" value="${esc(randomPw())}"></label>` : `<p class="hint">Identifiant : <b>${esc(u.login)}</b></p>`}
       <label>Rôle<select id="mfRole" ${self ? 'disabled' : ''}>${['gestionnaire', 'edl', 'superviseur', 'admin'].map((r) => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LABELS[r]}</option>`).join('')}</select></label>
+      <label>Téléphone<input id="mfPhone" type="tel" maxlength="30" value="${esc(u.phone || '')}" placeholder="ex : 07 00 00 00 00"></label>
       <label id="mfSocBox">Société prestataire<input id="mfSoc" value="${esc(u.societe || '')}" placeholder="ex : SIBELECT" autocapitalize="characters"></label>
       <div id="mfCitiesBox"><label>Villes gérées</label><div class="checks">${state.cities.map((c) => `<label><input type="checkbox" value="${esc(c.id)}" ${(u.villes || []).indexOf(c.id) >= 0 ? 'checked' : ''}>
         ${esc(String(c.name).toUpperCase())}${taken[c.id] ? ` <small class="muted">(${esc(taken[c.id].join(', '))})</small>` : ''}</label>`).join('')}</div></div>
+      <div id="mfEdlBox" class="edlassoc hidden"></div>
       ${!isNew && !self ? `<label class="check" style="margin-top:10px"><input type="checkbox" id="mfActive" ${u.active !== false ? 'checked' : ''}> Compte actif (décocher pour bloquer l'accès)</label>` : ''}
       <div class="lg-err hidden" id="mfErr"></div>`, [
       { label: 'Annuler', cls: 'ghost' },
@@ -7869,6 +8084,7 @@ firebase/app/dist/esm/index.esm.js:
         const villes = $$('#mfCitiesBox input:checked').map((x) => x.value);
         if (!name) return err('Indiquez le nom.');
         const societe = $('mfSoc').value.trim().toUpperCase().slice(0, 40);
+        const phone = $('mfPhone').value.trim().replace(/[^0-9+ ().-]/g, '').slice(0, 30);
         if ((role === 'gestionnaire' || role === 'edl') && !villes.length) return err('Choisissez au moins une ville.');
         if (role === 'edl' && !societe) return err('Indiquez la société du prestataire.');
         if (isNew) {
@@ -7876,7 +8092,7 @@ firebase/app/dist/esm/index.esm.js:
           if (!/^[A-Za-z0-9._@-]{3,40}$/.test(login)) return err('Identifiant : 3 à 40 caractères (lettres, chiffres, point, tiret).');
           if (pw.length < 8) return err('Mot de passe : 8 caractères minimum.');
           $('loader').classList.remove('hidden');
-          Cloud.createMember({ name, login, password: pw, role, villes, societe }).then(() => {
+          Cloud.createMember({ name, login, password: pw, role, villes, societe, phone }).then(() => {
             if (role === 'edl') saveEdlMap(villes, societe);
             $('loader').classList.add('hidden'); closeModal();
             modal(`<h3>✅ Compte créé</h3><p>Transmettez ces informations à <b>${esc(name)}</b> :</p>
@@ -7887,13 +8103,25 @@ firebase/app/dist/esm/index.esm.js:
           }).catch((e) => { $('loader').classList.add('hidden'); err(Cloud.errMsg(e)); });
           return false;
         }
-        const data = { name, role: self ? u.role : role, villes: role === 'gestionnaire' || role === 'edl' ? villes : [] };
+        const data = { name, phone, role: self ? u.role : role, villes: role === 'gestionnaire' || role === 'edl' ? villes : [] };
         if (role === 'edl') { data.societe = societe; saveEdlMap(villes, societe); }
         if (!self && $('mfActive')) data.active = $('mfActive').checked;
         const added = role === 'gestionnaire' ? villes.filter((v) => (u.villes || []).indexOf(v) < 0) : [];
         Cloud.updateMember(u.uid, data).then(() => { toast('Compte mis à jour'); if (added.length) setTimeout(() => askEdlFor(added, name), 60); }).catch(fail);
       } }]);
-    const sync = () => { const v = $('mfRole').value; $('mfCitiesBox').classList.toggle('hidden', v !== 'gestionnaire' && v !== 'edl'); $('mfSocBox').classList.toggle('hidden', v !== 'edl'); };
+    const edlBox = () => {
+      const box = $('mfEdlBox'); const on = $('mfRole').value === 'gestionnaire';
+      box.classList.toggle('hidden', !on); if (!on) return;
+      const ids = $$('#mfCitiesBox input:checked').map((x) => x.value);
+      box.innerHTML = `<b>🚚 Prestataires (EDL) associés à sa zone</b>` + (ids.length ? ids.map((id) => {
+        const c = model.cities.find((x) => x.id === id); const nm = c ? cityParts(c.name).main : id;
+        const a = model.users.find((x) => x.active !== false && x.role === 'edl' && (x.villes || []).indexOf(id) >= 0);
+        return a ? `<div class="ea ok">✓ ${esc(nm)} : <b>${esc(a.societe || '')}</b> · ${esc(a.login)}${a.phone ? ' · 📞 ' + esc(a.phone) : ''}</div>`
+          : `<div class="ea todo">➕ ${esc(nm)} : ${defaultSoc(id) ? `<b>${esc(defaultSoc(id))}</b> — ` : ''}compte à créer à l'étape suivante</div>`;
+      }).join('') : '<div class="ea">Cochez les villes du gestionnaire.</div>');
+    };
+    const sync = () => { const v = $('mfRole').value; $('mfCitiesBox').classList.toggle('hidden', v !== 'gestionnaire' && v !== 'edl'); $('mfSocBox').classList.toggle('hidden', v !== 'edl'); edlBox(); };
+    $('mfCitiesBox').onchange = edlBox;
     $('mfRole').onchange = sync; sync();
   }
   /* Prestataire de chaque ville (affiché à tous : les EDL ne lisent pas la liste des comptes) */
@@ -7991,6 +8219,34 @@ firebase/app/dist/esm/index.esm.js:
       <div class="sumbox ebres">${done.map((x) => `<div><b>${esc(x.societe)}</b> · ${esc(String(cityParts(x.city.name).main).toUpperCase())}<br>Identifiant : <b>${esc(x.login)}</b> · Mot de passe : <b>${esc(x.pw)}</b></div>`).join('')}</div>
       ${errs.length ? `<div class="lg-err">${errs.map(esc).join('<br>')}</div>` : ''}`,
       [{ label: 'Partager la liste', cls: 'ghost', fn: () => { shareText(txt); return false; } }, { label: 'OK', cls: 'green' }]);
+  }
+  function resetPw(uid) {
+    const u = model.users.find((x) => x.uid === uid); if (!u || !isAdminU()) return;
+    const sc = secrets[uid];
+    if (!sc) {
+      modal(`<h3>🔑 Réinitialiser — ${esc(u.name)}</h3><p>Le mot de passe actuel de ce compte n'est pas encore connu : il sera enregistré automatiquement dès que <b>${esc(u.name)}</b> se connectera une fois avec cette version.</p>
+        <p class="hint">En urgence : désactivez ce compte (touchez-le › décochez « Compte actif ») puis créez-en un nouveau avec un autre identifiant.</p>`);
+      return;
+    }
+    modal(`<h3>🔑 Réinitialiser le mot de passe</h3><p>Compte <b>${esc(u.name)}</b> · identifiant <b>${esc(u.login)}</b></p>
+      <label>Nouveau mot de passe (8 caractères minimum)<input id="rpNew" type="text" value="${esc(randomPw())}"></label><div class="lg-err hidden" id="rpErr"></div>`, [
+      { label: 'Annuler', cls: 'ghost' },
+      { label: 'Réinitialiser', cls: 'green', fn: () => {
+        const v = $('rpNew').value.trim();
+        const err = (m) => { $('rpErr').textContent = m; $('rpErr').classList.remove('hidden'); return false; };
+        if (v.length < 8) return err('8 caractères minimum.');
+        $('loader').classList.remove('hidden');
+        Cloud.resetPassword({ uid, login: u.login, oldPw: sc.pw, newPw: v }).then(() => {
+          $('loader').classList.add('hidden'); closeModal();
+          Cloud.addLog({ uid: session.uid, userName: session.name, d: todayIso(), cityId: '-', cityName: 'COMPTE ' + String(u.login).toUpperCase(), action: 'reinit_mdp', changes: {} }).catch(() => {});
+          modal(`<h3>✅ Mot de passe réinitialisé</h3><p>Transmettez ces informations à <b>${esc(u.name)}</b> :</p><div class="sumbox">Identifiant : <b>${esc(u.login)}</b><br>Mot de passe : <b>${esc(v)}</b></div>`,
+            [{ label: 'Partager', cls: 'ghost', fn: () => { shareText(`Bilan Poteaux — votre compte\nIdentifiant : ${u.login}\nNouveau mot de passe : ${v}`); return false; } }, { label: 'OK', cls: 'green' }]);
+        }).catch((e) => {
+          $('loader').classList.add('hidden');
+          err(/invalid-credential|wrong-password|invalid-login/.test(e.code || '') ? 'Le mot de passe enregistré n\'est plus valable. Demandez à la personne de se connecter une fois, ou désactivez le compte et créez-en un nouveau.' : Cloud.errMsg(e));
+        });
+        return false;
+      } }]);
   }
   function randomPw() {
     const a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'; let s = '';
@@ -8140,19 +8396,69 @@ firebase/app/dist/esm/index.esm.js:
       applyRoleUi();
       if (first) {
         hideLogin();
-        Cloud.subscribe(Stats.isoMinus(todayIso(), 62), {
-          config: (c) => { model.config = c; scheduleCompose(); renderServerCard(); },
-          cities: (c) => { model.cities = c; scheduleCompose(); },
-          days: (d) => { model.days = d; scheduleCompose(); },
-          entries: (e, meta) => { model.entries = e; syncMeta = meta; scheduleCompose(); },
-          users: (u) => { model.users = u; if (current === 'team') renderTeam(); },
-          movements: (m) => { model.movements = m; },
-          edl: (x) => { model.edl = x; scheduleCompose(); },
-          error: (e) => { if (/permission/.test(e.code || '')) revoked(e); else toast(Cloud.errMsg(e)); },
-        }, !isFieldU(), isFieldU() ? myCityIds().slice() : null);
+        if (pendingPw) { Cloud.writeSecret(user.uid, session.login || pendingPw.id, pendingPw.pw).catch(() => {}); pendingPw = null; }
+        histFrom = Stats.isoMinus(todayIso(), 62);
+        subscribeData();
         go(isFieldU() ? 'home' : current);
-      } else scheduleCompose();
+      } else { scheduleCompose(); if (current === 'settings') renderAccounts(); }
+      if (!session.phone) askPhone();
     }, (e) => { revoked(e); });
+  }
+  function subscribeData() {
+    Cloud.subscribe(histFrom, {
+      config: (c) => { model.config = c; scheduleCompose(); renderServerCard(); },
+      cities: (c) => { model.cities = c; scheduleCompose(); },
+      days: (d) => { model.days = d; scheduleCompose(); },
+      entries: (e, meta) => {
+        model.entries = e; syncMeta = meta; scheduleCompose();
+        if (dataWaiter) setTimeout(() => { applyModel(); const w = dataWaiter; dataWaiter = null; if (w) w(); }, 700);
+      },
+      users: (u) => { model.users = u; usersLoaded = true; syncEdlInfo(); if (current === 'team') renderTeam(); if (current === 'settings') renderAccounts(); },
+      movements: (m) => { model.movements = m; },
+      edl: (x) => { model.edl = x; scheduleCompose(); },
+      edlinfo: (x) => { model.edlinfo = x; edlInfoLoaded = true; syncEdlInfo(); },
+      error: (e) => { if (/permission/.test(e.code || '')) revoked(e); else toast(Cloud.errMsg(e)); },
+    }, !isFieldU(), isFieldU() ? myCityIds().slice() : null);
+    logsUnsub = null;
+    if (isAdminU()) Cloud.subscribeSecrets((x) => { secrets = x; if (current === 'settings') renderAccounts(); }, () => {});
+  }
+  /* Données plus anciennes demandées (extraction) : on élargit la fenêtre chargée depuis le serveur */
+  function ensureHistory(from) {
+    if (!CLOUD || !session || !histFrom || from >= histFrom) return Promise.resolve();
+    histFrom = from;
+    $('loader').classList.remove('hidden');
+    return new Promise((res) => {
+      const done = () => { $('loader').classList.add('hidden'); res(); };
+      dataWaiter = done;
+      subscribeData();
+      setTimeout(() => { if (dataWaiter === done) { dataWaiter = null; applyModel(); done(); } }, 9000);
+    });
+  }
+  /* L'administrateur tient à jour la fiche « prestataire de la ville » lue par les gestionnaires */
+  function syncEdlInfo() {
+    if (!CLOUD || !isAdminU() || !usersLoaded || !edlInfoLoaded) return;
+    const want = {};
+    model.users.filter((u) => u.active !== false && u.role === 'edl').forEach((u) => (u.villes || []).forEach((v) => {
+      if (!want[v]) want[v] = { societe: u.societe || '', name: u.name || '', login: u.login || '', phone: u.phone || '', uid: u.uid };
+    }));
+    const have = {}; (model.edlinfo || []).forEach((x) => { have[x.cityId] = x; });
+    const sig = (o) => JSON.stringify(['societe', 'name', 'login', 'phone', 'uid', 'none'].map((k) => (o && o[k]) || ''));
+    new Set(Object.keys(want).concat(Object.keys(have))).forEach((id) => {
+      const w = want[id] || { none: true };
+      if (sig(have[id]) !== sig(w)) Cloud.writeEdlInfo(id, w).catch(() => {});
+    });
+  }
+  /* Chaque compte doit renseigner son numéro de téléphone */
+  function askPhone() {
+    if (phoneAsking || !session || session.phone) return;
+    phoneAsking = true;
+    modal(`<h3>📞 Votre numéro de téléphone</h3><p>Bienvenue ${esc(session.name)}. Pour continuer, indiquez votre numéro de téléphone : il permet à l'équipe de vous joindre.</p>
+      <label>Téléphone<input id="phReq" type="tel" inputmode="tel" maxlength="30" placeholder="ex : 07 00 00 00 00"></label><div class="lg-err hidden" id="phErr"></div>`, [
+      { label: 'Enregistrer', cls: 'green', fn: () => {
+        const v = $('phReq').value.trim().replace(/[^0-9+ ().-]/g, '').slice(0, 30);
+        if ((v.match(/[0-9]/g) || []).length < 8) { $('phErr').textContent = 'Numéro invalide (8 chiffres minimum).'; $('phErr').classList.remove('hidden'); return false; }
+        Cloud.updateMember(session.uid, { phone: v }).then(() => { phoneAsking = false; toast('Numéro enregistré ✓'); }).catch((e) => { phoneAsking = false; fail(e); });
+      } }], { lock: true });
   }
   /* Accès retiré (compte désactivé ou supprimé) : déconnexion immédiate */
   function revoked(e) {
@@ -8174,6 +8480,7 @@ firebase/app/dist/esm/index.esm.js:
     $('loginForm').onsubmit = (e) => {
       e.preventDefault();
       $('lgBtn').disabled = true; $('lgErr').classList.add('hidden');
+      pendingPw = { id: $('lgId').value.trim(), pw: $('lgPw').value };
       Cloud.login($('lgId').value, $('lgPw').value).catch((er) => showLogin(Cloud.errMsg(er))).finally(() => { $('lgBtn').disabled = false; });
     };
     $('setupForm').onsubmit = (e) => {
