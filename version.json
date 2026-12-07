@@ -1,2 +1,2 @@
-{ "code": 22, "name": "8.2", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
-  "notes": "Chaque compte ne voit que ses villes, Ma corbeille (actions à faire), Mes informations (nom, téléphone)." }
+{ "code": 23, "name": "8.3", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
+  "notes": "Création d'un gestionnaire : création guidée des prestataires de ses villes. Stock tampon réservé à l'administrateur et au gestionnaire." }
