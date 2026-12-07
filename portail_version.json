@@ -1,2 +1,2 @@
-{ "code": 4, "name": "2.0", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/ZoneInterieur.apk",
-  "notes": "Portail tout-en-un : accueil, connexion unique, Bilan Poteaux et Rapport FTTH intégrés." }
+{ "code": 6, "name": "2.2", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/ZoneInterieur.apk",
+  "notes": "Accès direct selon le rôle, code protégé." }

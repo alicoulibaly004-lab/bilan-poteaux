@@ -1,2 +1,2 @@
-{ "code": 25, "name": "8.5", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
-  "notes": "Intégration au portail Zone Intérieur." }
+{ "code": 27, "name": "8.7", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
+  "notes": "Accès direct selon le rôle, code protégé." }
