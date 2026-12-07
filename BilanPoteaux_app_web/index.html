@@ -1389,7 +1389,7 @@ body.theme-pro .splash-bar span { background: #fff; }
           <button data-act="reset" type="button" class="danger local-only"><i>🧹</i><span>Réinitialiser<small>Revenir aux données d'exemple</small></span></button>
         </div>
       </div>
-      <p class="version">Bilan Poteaux · version 8.2</p>
+      <p class="version">Bilan Poteaux · version 8.3</p>
       <p class="version"><button type="button" class="small ghost apk-only" data-act="checkupdate">⬆️ Vérifier les mises à jour</button></p>
     </div>
   </section>
@@ -1459,7 +1459,7 @@ window.DEFAULT_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPsAAAD7CAYAA
 
 </script>
 <script>
-window.APP_VERSION = { name: '8.2', code: 22 };
+window.APP_VERSION = { name: '8.3', code: 23 };
 
 </script>
 <script>
@@ -6222,7 +6222,7 @@ firebase/app/dist/esm/index.esm.js:
       </div>`, [
       { label: 'Fermer', cls: 'ghost' },
       { label: ok ? '✏️ Saisir' : 'Voir la saisie', cls: 'ghost', fn: () => { setTimeout(() => openCity(i), 30); } },
-      ...(ok && !isEdlU() && (edlOf(c.id) || r.tamponT > 0) ? [{ label: '🚚 Tampon EDL', cls: 'ghost', fn: () => { setTimeout(() => tamponMove(i), 30); } }] : []),
+      ...(ok && (isAdminU() || isGestU()) && (edlOf(c.id) || r.tamponT > 0) ? [{ label: '🚚 Tampon EDL', cls: 'ghost', fn: () => { setTimeout(() => tamponMove(i), 30); } }] : []),
       ...(ok && !isEdlU() ? [{ label: '📦 Entrée en stock', cls: 'green', fn: () => { setTimeout(() => stockMove(i), 30); } }] : []),
     ]);
   }
@@ -6298,7 +6298,7 @@ firebase/app/dist/esm/index.esm.js:
   }
   function tamponMove(i, startType) {
     const c = state.cities[i]; if (!c) return;
-    if (!canEdit(c) || isEdlU()) { toast(readOnlyReason(c) || 'Modification non autorisée'); return; }
+    if (!canEdit(c) || !(isAdminU() || isGestU())) { toast('Seuls l\'administrateur et le gestionnaire de stock attribuent le stock tampon'); return; }
     const r = Calc.compute(state).rows[i];
     let type = startType || 'tampon';
     const mag = r.magasin, tp = r.tampon, soc = edlOf(c.id) || 'EDL', p = cityParts(c.name);
@@ -7336,12 +7336,13 @@ firebase/app/dist/esm/index.esm.js:
 
   /* ---------- Clics globaux ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-act],[data-open],[data-member],[data-detail]');
+    const t = e.target.closest('[data-go],[data-act],[data-open],[data-member],[data-detail],[data-askedl]');
     if (!t) return;
     if (t.dataset.go) { buzz(6); go(t.dataset.go); }
     else if (t.dataset.act && ACTIONS[t.dataset.act]) ACTIONS[t.dataset.act]();
     else if (t.dataset.open !== undefined) openCity(Number(t.dataset.open));
     else if (t.dataset.detail !== undefined) { buzz(6); cityDetail(Number(t.dataset.detail)); }
+    else if (t.dataset.askedl) { const u = model.users.find((x) => x.uid === t.dataset.askedl); if (u) askEdlFor(u.villes || [], u.name); }
     else if (t.dataset.member) memberForm(model.users.find((u) => u.uid === t.dataset.member));
   });
   $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
@@ -7800,6 +7801,9 @@ firebase/app/dist/esm/index.esm.js:
       const free = state.cities.filter((c) => !model.users.some((u) => u.active && u.role === 'gestionnaire' && (u.villes || []).indexOf(c.id) >= 0));
       body.innerHTML = `
         ${admin ? '<button class="big" data-act="newmember" type="button">＋ Ajouter un membre</button><button class="big ghost" data-act="edlbulk" type="button" style="margin-top:8px">🚚 Créer les comptes prestataires (EDL)</button>' : ''}
+        ${admin ? (() => { const g = model.users.filter((u) => u.active !== false && u.role === 'gestionnaire' && (u.villes || []).some((v) => !hasEdlAccount(v) && defaultSoc(v)));
+          return g.length ? `<div class="banner" style="margin-top:12px">🚚 <div>Gestionnaires dont une ville n'a pas encore de compte prestataire :
+            ${g.map((u) => `<button type="button" class="small ghost" data-askedl="${esc(u.uid)}">${esc(u.name)}</button>`).join(' ')}</div></div>` : ''; })() : ''}
         ${free.length ? `<div class="banner" style="margin-top:12px">⚠️ <div>Villes sans gestionnaire : <b>${free.map((c) => esc(String(c.name).toUpperCase())).join(', ')}</b></div></div>` : ''}
         <div class="card list" style="margin-top:12px">${users.map((u) => `<div class="trow" ${admin ? `data-member="${esc(u.uid)}"` : ''}>
           <div class="avatar ${u.active === false ? 'idle' : ''}">${esc(initials(u.name))}</div>
@@ -7878,14 +7882,16 @@ firebase/app/dist/esm/index.esm.js:
             modal(`<h3>✅ Compte créé</h3><p>Transmettez ces informations à <b>${esc(name)}</b> :</p>
               <div class="sumbox">Identifiant : <b>${esc(login)}</b><br>Mot de passe : <b>${esc(pw)}</b></div>
               <p class="hint">Conseillez-lui de changer son mot de passe dès la première connexion (Réglages › Mon compte).</p>`,
-              [{ label: 'Partager', cls: 'ghost', fn: () => shareText(`Bilan Poteaux — votre compte\nIdentifiant : ${login}\nMot de passe : ${pw}\nRôle : ${ROLE_LABELS[role]}`) }, { label: 'OK', cls: 'green' }]);
+              [{ label: 'Partager', cls: 'ghost', fn: () => { shareText(`Bilan Poteaux — votre compte\nIdentifiant : ${login}\nMot de passe : ${pw}\nRôle : ${ROLE_LABELS[role]}`); if (role === 'gestionnaire') setTimeout(() => askEdlFor(villes, name), 60); } },
+               { label: role === 'gestionnaire' ? 'Suivant ›' : 'OK', cls: 'green', fn: () => { if (role === 'gestionnaire') setTimeout(() => askEdlFor(villes, name), 60); } }]);
           }).catch((e) => { $('loader').classList.add('hidden'); err(Cloud.errMsg(e)); });
           return false;
         }
         const data = { name, role: self ? u.role : role, villes: role === 'gestionnaire' || role === 'edl' ? villes : [] };
         if (role === 'edl') { data.societe = societe; saveEdlMap(villes, societe); }
         if (!self && $('mfActive')) data.active = $('mfActive').checked;
-        Cloud.updateMember(u.uid, data).then(() => toast('Compte mis à jour')).catch(fail);
+        const added = role === 'gestionnaire' ? villes.filter((v) => (u.villes || []).indexOf(v) < 0) : [];
+        Cloud.updateMember(u.uid, data).then(() => { toast('Compte mis à jour'); if (added.length) setTimeout(() => askEdlFor(added, name), 60); }).catch(fail);
       } }]);
     const sync = () => { const v = $('mfRole').value; $('mfCitiesBox').classList.toggle('hidden', v !== 'gestionnaire' && v !== 'edl'); $('mfSocBox').classList.toggle('hidden', v !== 'edl'); };
     $('mfRole').onchange = sync; sync();
@@ -7906,6 +7912,39 @@ firebase/app/dist/esm/index.esm.js:
       const p = cityParts(c.name); const names = [ckey(c.name), ckey(p.main), ckey(p.code)];
       return cands.some((x) => x && names.indexOf(x) >= 0);
     }) || null;
+  }
+  /* Société prestataire connue pour une ville : déjà enregistrée, sinon la liste de référence */
+  function defaultSoc(id) {
+    if (edlOf(id)) return edlOf(id);
+    const line = EDL_DEFAULT.split('\n').map((l) => l.split(';').map((x) => x.trim())).find(([v]) => { const c = findCity(v); return c && c.id === id; });
+    return line ? line[1] : '';
+  }
+  const hasEdlAccount = (id) => model.users.some((u) => u.active !== false && u.role === 'edl' && (u.villes || []).indexOf(id) >= 0);
+  /* Demandé à chaque création de gestionnaire (ou ajout de villes) : un compte prestataire par ville */
+  function askEdlFor(villes, who) {
+    if (!isAdminU() || !CLOUD) return;
+    const todo = villes.map((id) => model.cities.find((c) => c.id === id)).filter((c) => c && !hasEdlAccount(c.id));
+    if (!todo.length) return;
+    modal(`<h3>🚚 Prestataires des villes de ${esc(who)}</h3>
+      <p class="hint">Créez le compte du prestataire (EDL) de chaque ville gérée par ce gestionnaire. Il pourra lui attribuer du stock tampon.
+      Laissez la case vide si la ville n'a pas de prestataire.</p>
+      ${todo.map((c) => `<label>${esc(cityParts(c.name).main)} — société prestataire<input data-edlc="${esc(c.id)}" value="${esc(defaultSoc(c.id))}" placeholder="ex : SIBELECT" autocapitalize="characters"></label>`).join('')}
+      <p class="hint" id="aeLogins"></p><div class="lg-err hidden" id="aeErr"></div>`, [
+      { label: 'Plus tard', cls: 'ghost' },
+      { label: 'Créer les prestataires', cls: 'green', fn: () => {
+        const list = plan();
+        const err = (m) => { $('aeErr').textContent = m; $('aeErr').classList.remove('hidden'); return false; };
+        if (!list.length) return err('Indiquez au moins une société, ou choisissez « Plus tard ».');
+        const dup = list.find((x) => model.users.some((u) => String(u.login || '').toLowerCase() === x.login));
+        if (dup) return err(`L'identifiant ${dup.login} existe déjà.`);
+        setTimeout(() => runBulk(list), 60);
+      } }]);
+    const plan = () => $$('[data-edlc]').map((inp) => {
+      const city = model.cities.find((c) => c.id === inp.dataset.edlc), societe = inp.value.trim().toUpperCase().slice(0, 40), v = cityParts(city.name).main;
+      return { city, societe, v, login: `${ckey(societe)}.${ckey(v)}`.slice(0, 40) };
+    }).filter((x) => x.societe);
+    const show = () => { const l = plan(); $('aeLogins').innerHTML = l.length ? 'Identifiants : ' + l.map((x) => `<b>${esc(x.login)}</b>`).join(', ') : ''; };
+    $$('[data-edlc]').forEach((i) => { i.oninput = show; }); show();
   }
   function edlBulk() {
     if (!isAdminU() || !CLOUD) return;
