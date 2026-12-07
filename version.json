@@ -1,2 +1,2 @@
-{ "code": 24, "name": "8.4", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
-  "notes": "Onglet Comptes dans Réglages, téléphone obligatoire, mots de passe visibles et réinitialisables par l'administrateur, extraction jour/semaine/mois/période, confirmation du prestataire avant attribution du tampon, images réservées à l'administrateur et au superviseur." }
+{ "code": 25, "name": "8.5", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
+  "notes": "Intégration au portail Zone Intérieur." }
