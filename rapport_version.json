@@ -1,2 +1,2 @@
-{ "code": 8, "name": "1.7", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
-  "notes": "Effectifs des villes modifiables par l'administrateur." }
+{ "code": 10, "name": "1.9", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
+  "notes": "Rapport remis à zéro chaque jour, jours passés consultables, extraction sur une période, responsables modifiables, fenêtre de saisie compacte." }

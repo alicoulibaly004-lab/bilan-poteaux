@@ -1,2 +1,2 @@
-{ "code": 8, "name": "2.4", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/ZoneInterieur.apk",
-  "notes": "Effectifs des villes modifiables par l'administrateur." }
+{ "code": 11, "name": "2.7", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/ZoneInterieur.apk",
+  "notes": "Accueil du portail sans code, sélecteur d'applications compact, extractions du jj/mm/aaaa au jj/mm/aaaa, rubriques repliables, rapport FTTH remis à zéro chaque jour avec consultation des jours passés." }

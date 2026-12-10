@@ -1,2 +1,2 @@
-{ "code": 27, "name": "8.7", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
-  "notes": "Accès direct selon le rôle, code protégé." }
+{ "code": 30, "name": "9.0", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/BilanPoteaux.apk",
+  "notes": "Accueil du portail sans code, sélecteur d'applications compact, extractions du jj/mm/aaaa au jj/mm/aaaa, rubriques repliables, rapport FTTH remis à zéro chaque jour avec consultation des jours passés." }
