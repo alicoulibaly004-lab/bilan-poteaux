@@ -1,2 +1,2 @@
-{ "code": 11, "name": "2.7", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/ZoneInterieur.apk",
-  "notes": "Accueil du portail sans code, sélecteur d'applications compact, extractions du jj/mm/aaaa au jj/mm/aaaa, rubriques repliables, rapport FTTH remis à zéro chaque jour avec consultation des jours passés." }
+{ "code": 13, "name": "2.9", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/ZoneInterieur.apk",
+  "notes": "Corrections : fiche ville fermée en changeant de page sur ordinateur, affichage petits téléphones, nouvelle carte de la Côte d'Ivoire, techniciens repliables et « Reprendre ceux d'hier »." }
