@@ -1,2 +1,2 @@
-{ "code": 12, "name": "2.1", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
-  "notes": "Nouvelle carte de la Côte d'Ivoire, corrections d'affichage sur petits téléphones, techniciens repliables, « Reprendre ceux d'hier », reprise automatique du rapport de la veille." }
+{ "code": 15, "name": "2.4", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
+  "notes": "Saisie : « Attente » devient « Dossier à Poteau » ; Besoin et Déposes ne sont plus demandés." }
