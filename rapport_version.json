@@ -1,2 +1,2 @@
-{ "code": 15, "name": "2.4", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
-  "notes": "Saisie : « Attente » devient « Dossier à Poteau » ; Besoin et Déposes ne sont plus demandés." }
+{ "code": 16, "name": "2.5", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
+  "notes": "Dossier et Équipe BL/INFRA dans la fiche de chaque ville (hors FTTH) ; suppression des techniciens et des comptes." }
