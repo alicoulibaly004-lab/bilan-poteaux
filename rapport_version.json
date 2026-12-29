@@ -1,2 +1,2 @@
-{ "code": 17, "name": "2.6", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
-  "notes": "Suivi → Rapport d'un jour : image du rapport du jour au modèle « Répartition des ressources », carte des villes et observation (aucune tâche, insuffisance de tâches)." }
+{ "code": 18, "name": "2.7", "apk": "https://alicoulibaly004-lab.github.io/bilan-poteaux/RapportInterieur.apk",
+  "notes": "Rapport FTTH : images du rapport du jour et des techniciens datées du lendemain (J+1) ; ville sans dossier = 0 et citée dans « Aucune tâche »." }
